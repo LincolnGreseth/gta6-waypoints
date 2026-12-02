@@ -2,7 +2,7 @@
 layout: layouts/base.njk
 ---
 {%- from "partials/launch-swap.njk" import swap with context %}
-{#- Pre-launch shell: real copy only, no placeholder data. Filled with verified data after Nov 19. -#}
+{#- Hub shell: real copy only, no placeholder data. -#}
 <article class="wrap page page--shell">
   {% include "partials/breadcrumbs.njk" %}
   <header class="page__head">
@@ -19,8 +19,6 @@ layout: layouts/base.njk
     {%- endif %}
     {% include "partials/page-meta.njk" %}
   </header>
-  {%- set cdSize = "compact" %}
-  {% include "partials/countdown.njk" %}
   <div class="prose">
     {{ content | safe }}
   </div>
