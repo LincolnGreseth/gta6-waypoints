@@ -9,7 +9,7 @@ lead: "You play Grand Theft Auto VI as Jason Duval and Lucia Caminos, and you ca
 status: confirmed
 claim: true
 article: true
-updated: 2026-10-23
+updated: 2026-12-02
 sources:
   - name: "Rockstar Games press release (Take-Two IR, Jun 24, 2026)"
     url: "https://www.take2games.com/ir/news/rockstar-games-announces-pre-orders-grand-theft-auto-vi"
@@ -50,6 +50,6 @@ Rockstar's own profiles are on the [Only in Leonida page](https://www.rockstarga
 
 ## Not announced yet
 
-Rockstar hasn't announced the full voice cast. It's on our [not confirmed yet list](/everything-confirmed/#not-confirmed-yet).
+We haven't found an official Rockstar list of the full voice cast. It's on our [not confirmed yet list](/everything-confirmed/#not-confirmed-yet).
 
 Where the story takes place: [GTA 6 locations](/locations/).

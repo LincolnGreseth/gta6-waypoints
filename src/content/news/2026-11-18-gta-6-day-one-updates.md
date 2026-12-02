@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "GTA 6 Day-One Updates: 1.002.000 and 01.002.001"
 description: "Two GTA 6 updates arrived before launch: 1.002.000 (about 1 GB on PS5) and 01.002.001 (about 600 MB). No patch notes from Rockstar. Install before playing."
 date: 2026-11-18

@@ -5,9 +5,11 @@ layout: layouts/guide.njk
 crumb: "News"
 kicker: "GTA 6 news"
 h1: "GTA 6 news"
-lead: "GTA 6 news, newest first. Every post is labelled Confirmed, Reported or Rumor, sourced and dated, and we never cover leaks."
-updated: 2026-11-12
+lead: "Our GTA 6 news archive, newest first. Every post is labelled, sourced and dated. Now that the game is out, we keep our guides current instead of posting daily news."
+updated: 2026-12-02
 ---
+For what's current, see [everything confirmed about GTA 6](/everything-confirmed/#what-changed) and the latest patch on [GTA 6 crashes and fixes](/guides/troubleshooting/).
+
 {%- if collections.news and collections.news.length %}
 {%- set pins = [] %}
 {%- for n in collections.newsHome %}{% if n.data.pinned %}{% set pins = (pins.push(n), pins) %}{% endif %}{% endfor %}

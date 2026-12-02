@@ -1,25 +1,25 @@
 ---
 title: "About GTA 6 Waypoints"
-description: "GTA 6 Waypoints is an independent fan site for completing GTA 6: map, collectibles, trophies and 100% checklists. How we source, label and verify."
+description: "GTA 6 Waypoints is an independent fan site with sourced GTA 6 guides and answers. How we source and label every claim, and why we never use leaks."
 layout: layouts/guide.njk
 crumb: "About"
 kicker: "About"
 h1: "About GTA 6 Waypoints"
-lead: "GTA 6 Waypoints is an independent fan site that helps you finish GTA 6: the map, every collectible, every trophy and the full 100% checklist. Every claim on the site is labelled, sourced and dated, and we never publish leaks."
-updated: 2026-11-12
+lead: "GTA 6 Waypoints is an independent fan site with plain, sourced answers about Grand Theft Auto VI: settings, saving, patches, the map and what Rockstar has and hasn't announced. Every claim is labelled, sourced and dated, and we never publish leaks."
+updated: 2026-12-02
 ---
 {# TODO: Lincoln — add your name and a short bio if you want them public (helps trust). #}
 
 ## What this site is
 
-A completion companion for Grand Theft Auto VI. When the game launches on November 19, 2026, these pages fill with data we've checked in our own play:
+A reference for Grand Theft Auto VI, which came out on November 19, 2026. We answer the questions people search for, with a source on every claim:
 
-- [The interactive map](/map/), with every pin placed from our own playthrough
-- [Collectibles](/collectibles/), with counts, locations and rewards
-- [Trophies and achievements](/trophies/), with unlock conditions and missables
-- [The 100% checklist](/100-percent/), in the order we'd do it
+- [Start-here guides](/guides/): saving, frame rate, settings, cheats, crashes and fixes
+- [Everything confirmed about GTA 6](/everything-confirmed/), with a source on every line
+- Status pages for what's still to come: [PC](/pc-release/) and [GTA 6 Online](/guides/gta-6-online/)
+- [The official map](/map/), linked from Rockstar rather than copied
 
-Until launch, we keep one page of [everything confirmed about GTA 6](/everything-confirmed/), with a source on every line.
+Pages for collectibles, trophies and 100% completion stay thin until we can fill them from reliable sources.
 
 ## Editorial policy
 
@@ -27,10 +27,10 @@ Every claim about the game carries one of four labels:
 
 | Label | What it means |
 |---|---|
-| {% badge "confirmed" %} | Rockstar, Take-Two, a platform store or a ratings board said it, or we verified it in-game ourselves. |
+| {% badge "confirmed" %} | Rockstar, Take-Two, a platform store or a ratings board said it. |
 | {% badge "reported" %} | A credible outlet reported it. We name the outlet. |
 | {% badge "rumor" %} | Not confirmed. Shown with a warning and kept brief. We rarely use it. |
-| {% badge "unverified" %} | We found it but haven't retested it yet. |
+| {% badge "unverified" %} | We found it but couldn't check it against a reliable source yet. |
 
 How we apply them:
 
@@ -46,20 +46,18 @@ We don't publish, link to or describe leaked material. That includes leaked foot
 
 Why: leaks hurt the people who made the game, they're often wrong, and a guide built on them sends you looking for things that may not exist. We'd rather be a day later and right.
 
-## How guides get verified after launch
+## How guides get checked
 
-From November 19, we play the game and check every guide against it:
-
-1. We find or confirm the item, location or unlock in our own save.
-2. We record it (screenshot or clip) and log it with the date.
-3. The guide goes up labelled Confirmed once it's checked. Anything we haven't retested yet is labelled Unverified until we have.
-4. If a patch changes something, we retest it and move the "Updated" date.
+1. We start from Rockstar's own pages: Rockstar Support, the Newswire and the patch notes.
+2. Where Rockstar is silent, we use named outlets and label the claim Reported.
+3. We don't say we've checked something in the game unless the page says exactly what we checked and when.
+4. When a patch changes something, we update the page and move the "Updated" date.
 
 Spotted a mistake? [Tell us](/contact/), ideally with a source or a screenshot. We fix errors quickly and update the date.
 
 ## Follow along
 
-We post short launch-week videos and updates here:
+We post short videos and updates here:
 
 - [GTA Waypoints on YouTube](https://www.youtube.com/@GTAwaypoints): Shorts made from our own screen recordings of the site's tools.
 - [GTA 6 Waypoints on Facebook](https://www.facebook.com/profile.php?id=61596455823083): new guides and news as they go up.

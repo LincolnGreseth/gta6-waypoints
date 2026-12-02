@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "Free GTA 6 Countdown Widget for Sites and OBS"
 description: "Add a live GTA 6 countdown to your site or stream, set to any store region. Copy the embed code, or add the OBS overlay as a browser source. Free."
 layout: layouts/guide.njk

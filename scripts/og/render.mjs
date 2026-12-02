@@ -8,8 +8,8 @@ const here = fileURLToPath(new URL(".", import.meta.url));
 const root = fileURLToPath(new URL("../..", import.meta.url));
 const SECTIONS = {
   news: { k: "GTA 6 news · labelled and sourced", l1: "Every story,", l2: "sourced." },
-  launch: { k: "GTA 6 · Thursday 19 November 2026", l1: "Unlock times", l2: "& checklist." },
-  guides: { k: "GTA 6 guides · verified in-game", l1: "Verified", l2: "in-game." },
+  launch: { k: "GTA 6 · Released 19 November 2026", l1: "Release", l2: "& first hour." },
+  guides: { k: "GTA 6 guides · sourced and labelled", l1: "Sourced", l2: "guides." },
   gear: { k: "GTA 6 gear · storage, pads, capture", l1: "Ready", l2: "to play." },
 };
 const browser = await chromium.launch({ channel: process.env.PW_CHANNEL || undefined });

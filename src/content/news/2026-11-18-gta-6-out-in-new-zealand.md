@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "GTA 6 Is Out in New Zealand, Rolling West Tonight"
 description: "GTA 6 unlocked first in New Zealand at midnight local time on Nov 19. Each store region follows at its own midnight; the US is last tonight."
 date: 2026-11-18

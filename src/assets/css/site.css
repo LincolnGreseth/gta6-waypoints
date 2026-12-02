@@ -270,6 +270,9 @@ html, body { overflow-x: clip; }
 .latest time { font: 500 13px/1.3 var(--font-mono); color: var(--muted); }
 .latest a { color: var(--text); text-decoration: none; font-size: 16px; font-weight: 600; }
 .latest a:hover { color: var(--accent); }
+.latest--start li { grid-template-columns: 1fr auto; }
+.latest__note { font-size: 14px; color: var(--muted); text-align: right; }
+@media (max-width: 719.98px) { .latest__note { text-align: left; } }
 @media (max-width: 719.98px) {
   .latest li { grid-template-columns: 1fr; gap: 4px; }
   .latest .badge { justify-self: start; }
@@ -416,6 +419,7 @@ html, body { overflow-x: clip; }
   .latest li { display: block; }
   .latest time { display: block; margin-bottom: 4px; }
   .latest .badge { margin-left: 8px; }
+  .latest__note { display: block; margin-top: 2px; }
 }
 /* CTA spacing and pills side by side on phones */
 .cta { padding: 48px 0 56px; }
@@ -456,18 +460,88 @@ figure.shot figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; 
 .cl__cat li { display: flex; gap: 8px; align-items: center; min-height: 44px; }
 .cl__cat li small { color: var(--muted); margin-left: 6px; }
 .cl__io { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-/* Map tool: neutral grid only */
-.mt__filters { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 0 0 12px; }
-.mt__f { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 14px; }
-.mt__f i { width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
-.mt__plot { position: relative; aspect-ratio: 16 / 10; border: 1px solid var(--line); border-radius: 12px; background-color: var(--surface); background-image: linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px); background-size: 40px 40px; overflow: hidden; }
-.mt__pin { position: absolute; width: 16px; height: 16px; margin: -8px 0 0 -8px; padding: 0; border-radius: 50%; border: 2px solid #0D0812; background: var(--c); cursor: pointer; }
+/* Map tool: pins on our own base (neutral grid, or the Leonida schematic). Never an image of Rockstar's or another site's map. */
+/* The map page's prose column runs full width so the map and its list sit side by side; text stays at --measure. */
+.page > .prose:has(> .mt) { max-width: none; }
+.prose > .mt { max-width: 100%; }
+.mt { display: grid; gap: 20px; margin: 8px 0 40px; }
+@media (min-width: 960px) {
+  .mt { grid-template-columns: minmax(0, 1fr) 360px; align-items: start; }
+  .mt__side { position: sticky; top: 84px; max-height: calc(100vh - 100px); overflow: auto; padding-right: 4px; }
+}
+.mt__map { position: relative; min-width: 0; }
+.mt__vp { position: relative; overflow: hidden; width: 100%; aspect-ratio: 16 / 10; max-height: 82vh; border: 1px solid var(--line); border-radius: 12px; background: #0b1520; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+.mt--leonida .mt__vp { aspect-ratio: 9 / 13; }
+.mt__vp.is-drag { cursor: grabbing; }
+@property --z { syntax: "<number>"; inherits: true; initial-value: 1; }
+@property --tx { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --ty { syntax: "<length>"; inherits: false; initial-value: 0px; }
+/* JS sizes the plot to fit the viewport and pans/zooms it with --tx/--ty/--z; pins scale back by 1/--z so blips stay the same size. */
+.mt__plot { position: absolute; left: 0; top: 0; width: 100%; height: 100%; transform-origin: 0 0; transform: translate(var(--tx), var(--ty)) scale(var(--z, 1)); background-image: linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px); background-size: 40px 40px; }
+.mt--leonida .mt__plot { background: none; }
+.mt__vp.is-anim .mt__plot { transition: --z .32s ease, --tx .32s ease, --ty .32s ease; }
+.mt__base { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.mt__base .mt__land { fill: #251a36; stroke: rgba(255,255,255,.18); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.mt__base .mt__water { fill: #110a19; stroke: rgba(255,255,255,.18); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.mt__base .mt__route { fill: none; stroke: rgba(255,255,255,.22); stroke-width: 1.5; stroke-dasharray: 4 5; vector-effect: non-scaling-stroke; }
+.mt__grid line { stroke: rgba(255,255,255,.05); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.mt__st { fill: none; stroke: rgba(150,156,168,.32); stroke-width: .5; }
+.mt__rw { fill: #6e737c; }
+.mt__rd { fill: none; stroke: #8f949c; stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; opacity: .85; }
+.mt__hw { fill: none; stroke: #e9e1c8; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.mt__hw--case { stroke: #0e1014; stroke-width: 4.6; opacity: .9; }
+.mt__sh rect { fill: #1b1e24; stroke: #e9e1c8; stroke-width: 1; }
+.mt__sh--i rect { fill: #2a5bd7; stroke: #fff; }
+.mt__sh text { font: 700 10px/1 var(--font-body); fill: #fff; text-anchor: middle; }
+.mt__county { font: 600 19px/1 var(--font-display); text-transform: uppercase; letter-spacing: .22em; fill: rgba(255,255,255,.34); text-anchor: middle; paint-order: stroke; stroke: rgba(0,0,0,.55); stroke-width: 3px; }
+.mt__gl text { font: 500 16px/1 var(--font-mono); fill: rgba(255,255,255,.35); text-anchor: middle; }
+/* Blips: our own round icons, one glyph per category. */
+.mt__pin { position: absolute; z-index: 1; width: 32px; height: 32px; margin: -16px 0 0 -16px; padding: 0; border: 0; background: none; cursor: pointer; transform: scale(calc(1 / var(--z, 1))); }
+.mt__pin::before { content: ""; position: absolute; inset: 5px; border-radius: 50%; background: var(--c) var(--g, none) center / 13px 13px no-repeat; box-shadow: 0 0 0 1.5px rgba(8,10,14,.9), 0 2px 5px rgba(0,0,0,.6); transition: transform .15s ease; }
+.mt__pin--place { --g: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23fff' d='M8 1.5 1 7.6h2v6.9h3.8v-4.2h2.4v4.2H13V7.6h2z'/%3E%3C/svg%3E"); }
+.mt__pin--hood { --g: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23fff' d='M2 15V6h4V1h8v14H9.5v-3h-2v3zm6-11v1.6h1.6V4zm2.8 0v1.6h1.6V4zM8 7v1.6h1.6V7zm2.8 0v1.6h1.6V7zM3.4 8v1.4h1.4V8zm0 2.6V12h1.4v-1.4z'/%3E%3C/svg%3E"); }
+.mt__pin--landmark { --g: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23fff' d='m8 1 2.1 4.6 5 .5-3.8 3.4 1.1 5L8 12l-4.4 2.5 1.1-5L.9 6.1l5-.5z'/%3E%3C/svg%3E"); }
+.mt__pin--island { --g: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23fff' d='M7.3 6.2C5.6 4.6 3 4.7 1.6 6.4c1.6-.5 3.3-.2 4.6.8C4.4 7.6 3 9 2.8 10.9 4 9.5 5.6 8.6 7.3 8.3l-1 6.2h2L8.1 8.3c1.6.4 3 1.3 4 2.6-.1-1.8-1.3-3.3-3-3.8 1.4-.9 3.2-1.1 4.8-.6-1.3-1.7-3.8-2-5.6-.6C8 3.9 6.7 2.4 4.8 2c1.3.9 2.2 2.4 2.5 4.2z'/%3E%3C/svg%3E"); }
+.mt:not(.is-zoomed) .mt__pin::before { inset: 8px; background-size: 10px 10px; }
+.mt:not(.is-zoomed) .mt__pin--hood:not(.is-sel):not(.is-hit)::before { inset: 11px; background-image: none; }
+.mt__pin::after { content: attr(data-label); display: none; position: absolute; left: 50%; top: 100%; transform: translate(-50%, -3px); white-space: nowrap; font: 700 11px/1.2 var(--font-body); letter-spacing: .06em; text-transform: uppercase; color: #fff; text-shadow: 0 1px 2px #000, 0 0 4px #000, 0 0 2px #000; pointer-events: none; }
+.mt__pin:hover::after, .mt__pin:focus-visible::after, .mt__pin.is-sel::after, .mt__pin.is-hit::after, .mt__pin--place::after, .is-z2 .mt__pin--hood::after, .is-z3 .mt__pin::after { display: block; }
+.mt__pin:hover, .mt__pin.is-hit { z-index: 2; }
+.mt__pin:hover::before { transform: scale(1.15); }
+.mt__pin.is-sel { z-index: 3; }
+.mt__pin.is-sel::before { transform: scale(1.3); box-shadow: 0 0 0 2px #fff, 0 0 0 4px rgba(8,10,14,.8), 0 3px 8px rgba(0,0,0,.7); }
+.mt__pin.is-dim { opacity: .2; }
 .mt__pin.is-found { opacity: .35; }
-.mt__count { font: 500 13px/1.4 var(--font-mono); color: var(--muted); }
-.mt__list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); max-width: var(--measure); }
-.mt__list li { padding: 8px 0; border-bottom: 1px solid var(--line); }
-.mt__list li.is-flash { background: rgba(238, 75, 131, .08); }
-.mt__meta { display: block; font-size: 13px; color: var(--muted); }
+.mt__tools { position: absolute; top: 10px; right: 10px; z-index: 4; display: flex; flex-direction: column; gap: 6px; }
+.mt__zb { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: rgba(13, 8, 18, .88); color: var(--text); font: 600 20px/1 var(--font-body); cursor: pointer; }
+.mt__zb--fit { font-size: 12px; }
+.mt__zb:hover { border-color: var(--accent); }
+.mt__credit { margin: 8px 0 0; font-size: 13px; line-height: 1.45; color: var(--muted); }
+.mt__search { margin: 0 0 8px; }
+.mt__search label { display: block; margin: 0 0 6px; font-size: 14px; font-weight: 600; }
+.mt__search input { width: 100%; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--text); font: 400 16px/1 var(--font-body); }
+.mt__search input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.mt__filters { display: flex; flex-wrap: wrap; gap: 0 16px; margin: 0 0 8px; }
+.mt__f { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 14px; }
+.mt__f i, .mt__item i, .mt__card-kind i { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
+.mt__card { margin: 0 0 12px; padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); font-size: 15px; }
+.mt__card p { margin: 0 0 10px; }
+.mt__card-kind { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); }
+.prose .mt__card-h { margin: 2px 0 8px; font: 600 24px/1.1 var(--font-display); text-transform: uppercase; }
+.mt__card dl { margin: 0 0 10px; }
+.mt__card dl div { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-top: 1px solid var(--line); font-size: 14px; }
+.mt__card dt { color: var(--muted); }
+.mt__card dd { margin: 0; font-family: var(--font-mono); text-align: right; }
+.mt__card-src { font-size: 12px; color: var(--muted); }
+.mt__card-x { min-height: 44px; padding: 0 18px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--text); font: 600 14px/1 var(--font-body); cursor: pointer; }
+.mt__count { margin: 0 0 8px; font: 500 13px/1.4 var(--font-mono); color: var(--muted); }
+.prose .mt__list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); max-width: var(--measure); }
+.prose .mt__list li { margin: 0; padding: 8px 4px; border-bottom: 1px solid var(--line); }
+.mt__list li.is-flash, .mt__list li.is-sel { background: rgba(238, 75, 131, .08); }
+.mt__item { display: flex; align-items: center; gap: 8px; min-height: 36px; color: var(--text); text-decoration: none; }
+.mt__item:hover b { color: var(--accent); }
+.mt__ref { margin-left: auto; font: 500 12px/1 var(--font-mono); color: var(--muted); }
+.mt__meta { display: block; font-size: 13px; line-height: 1.45; color: var(--muted); }
 .cd__live { margin-bottom: 28px; }
 /* The label wraps differently once JS swaps "your time zone" for a region name; reserve two lines on phones so nothing below moves (CLS 0). */
 @media (max-width: 719.98px) { .cd--home .cd__label { min-height: 2.8em; } }

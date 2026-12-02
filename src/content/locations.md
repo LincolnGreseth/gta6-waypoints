@@ -1,15 +1,15 @@
 ---
 title: "GTA 6 Locations: Leonida, Vice City and Every Region"
-description: "GTA 6 is set in Leonida, centred on Vice City. The six regions Rockstar has shown, from the Leonida Keys to Mount Kalaga. No official map size yet."
+description: "GTA 6 is set in Leonida, centred on Vice City. The six regions Rockstar has shown, from the Leonida Keys to Mount Kalaga, and where to get the free map."
 layout: layouts/guide.njk
 crumb: "Locations"
 kicker: "The game · Leonida"
 h1: "GTA 6 locations: Leonida, Vice City and the six regions Rockstar has shown"
-lead: "Grand Theft Auto VI is set in the fictional US state of Leonida, centred on Vice City. Rockstar has shown six regions so far, but it hasn't published a full map or an official map size."
+lead: "Grand Theft Auto VI is set in the fictional US state of Leonida, centred on Vice City. Rockstar has shown six of its regions and released a free official map, but it hasn't published an official map size."
 status: confirmed
 claim: true
 article: true
-updated: 2026-11-12
+updated: 2026-12-02
 sources:
   - name: "Rockstar Games press release (Take-Two IR, Jun 24, 2026)"
     url: "https://www.take2games.com/ir/news/rockstar-games-announces-pre-orders-grand-theft-auto-vi"
@@ -21,9 +21,13 @@ sources:
     url: "https://mp1st.com/?p=317716"
   - name: "Rockstar Newswire: Grand Theft Auto VI Pre-Load Begins on November 10 (Nov 3, 2026)"
     url: "https://www.rockstargames.com/newswire/article/k4ak9okk485712/grand-theft-auto-vi-pre-load-begins-on-november-10"
+  - name: "Rockstar Games: Grand Theft Auto VI media (official map, wallpapers, screenshots)"
+    url: "https://www.rockstargames.com/VI/media"
   - name: "Rockstar Newswire: Explore the Grand Theft Auto VI Launch Gallery (Nov 5, 2026)"
     url: "https://www.rockstargames.com/newswire/article/39ak81277255o9/explore-the-grand-theft-auto-vi-launch-gallery"
 related:
+  - text: "GTA 6 map"
+    url: "/map/"
   - text: "GTA 6 characters"
     url: "/characters/"
   - text: "Everything confirmed about GTA 6"
@@ -49,7 +53,7 @@ related:
 | Ambrosia | {% badge "confirmed" %} |
 | Mount Kalaga National Park | {% badge "confirmed" %} |
 
-We're keeping this to the names for now. Rockstar's own descriptions of each region are on the [Only in Leonida page](https://www.rockstargames.com/VI/only-in-leonida). We'll add what's in each region, with map pins, once we've explored them in-game from November 19.
+We're keeping this to the names for now. Rockstar's own descriptions of each region are on the [Only in Leonida page](https://www.rockstargames.com/VI/only-in-leonida). To see where each region and town is, search our [GTA 6 interactive map](/map/), which places every name from Rockstar's official map.
 
 ## Map size and the full map
 
@@ -57,11 +61,11 @@ Rockstar hasn't published an official map size. Any exact figure you see quoted 
 
 {% badge "reported" %} Rockstar told Edge magazine (issue 430) the landmass is "nearly as large as the playable maps of GTAIV, GTAV and RDR2 combined," according to MP1st. That's a comparison from an interview, not a measurement. [MP1st](https://mp1st.com/?p=317716), [our write-up](/news/2026-10-29-map-size-edge/)
 
-{% badge "confirmed" %} Rockstar says a free printable map of Leonida goes up on the official GTA VI site on November 19, with a physical poster at the Rockstar Store after launch. [Rockstar Newswire](https://www.rockstargames.com/newswire/article/k4ak9okk485712/grand-theft-auto-vi-pre-load-begins-on-november-10)
+{% badge "confirmed" %} Rockstar's free map of Leonida, in a digital version and a print-ready version, is on the [official GTA VI media page](https://www.rockstargames.com/VI/media). More on the map, and what we know about its size: [GTA 6 map](/map/).
 
 {% badge "confirmed" %} New official screenshots of Vice City and beyond are in Rockstar's [Launch Gallery](https://www.rockstargames.com/VI/launch-gallery) (November 5).
 
-Our interactive map goes live after launch, with every pin checked in our own play.
+Our [GTA 6 interactive map](/map/) lets you search 84 towns, neighborhoods, landmarks and keys from Rockstar's official map, with the grid square for each.
 
 ## Who lives here
 

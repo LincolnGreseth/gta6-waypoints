@@ -229,24 +229,28 @@
   "menu": [
     {
       "id": "launch",
-      "label": "Launch",
+      "label": "Start here",
       "col": 1,
       "items": [
         {
-          "text": "Everything confirmed",
-          "url": "/everything-confirmed/"
+          "text": "How to save",
+          "url": "/guides/how-to-save/"
         },
         {
-          "text": "Unlock times",
-          "url": "/release-date-times/"
+          "text": "Is it 60fps?",
+          "url": "/guides/60fps-performance-mode/"
         },
         {
-          "text": "Launch checklist",
-          "url": "/launch-checklist/"
+          "text": "Settings & accessibility",
+          "url": "/guides/settings-and-accessibility/"
         },
         {
-          "text": "Editions",
-          "url": "/editions/"
+          "text": "Crashes & fixes",
+          "url": "/guides/troubleshooting/"
+        },
+        {
+          "text": "Cheats",
+          "url": "/guides/cheats/"
         }
       ]
     },
@@ -256,8 +260,8 @@
       "col": 1,
       "items": [
         {
-          "text": "News",
-          "url": "/news/"
+          "text": "Everything confirmed",
+          "url": "/everything-confirmed/"
         },
         {
           "text": "Characters",
@@ -268,51 +272,39 @@
           "url": "/locations/"
         },
         {
-          "text": "FAQ",
-          "url": "/faq/"
+          "text": "Map",
+          "url": "/map/"
         },
         {
-          "text": "PC release",
-          "url": "/pc-release/"
+          "text": "News",
+          "url": "/news/"
         }
       ]
     },
     {
-      "id": "guides",
-      "label": "Guides · open Nov 19",
+      "id": "status",
+      "label": "Status",
       "col": 2,
       "items": [
         {
-          "text": "Interactive map",
-          "url": "/map/"
+          "text": "GTA 6 Online",
+          "url": "/guides/gta-6-online/"
         },
         {
-          "text": "Collectibles",
-          "url": "/collectibles/"
+          "text": "PC release",
+          "url": "/pc-release/"
         },
         {
-          "text": "Trophies & Achievements",
-          "url": "/trophies/"
+          "text": "Editions",
+          "url": "/editions/"
         },
         {
-          "text": "100% checklist",
-          "url": "/100-percent/"
+          "text": "How long to beat",
+          "url": "/guides/how-long-to-beat/"
         },
         {
-          "text": "Vehicles",
-          "url": "/vehicles/"
-        },
-        {
-          "text": "Money",
-          "url": "/money/"
-        },
-        {
-          "text": "Heists",
-          "url": "/heists/"
-        },
-        {
-          "text": "All guides",
-          "url": "/guides/"
+          "text": "FAQ",
+          "url": "/faq/"
         }
       ]
     },
@@ -322,8 +314,8 @@
       "col": 2,
       "items": [
         {
-          "text": "Countdown widget",
-          "url": "/countdown-widget/"
+          "text": "All guides",
+          "url": "/guides/"
         },
         {
           "text": "Gear",
@@ -375,16 +367,16 @@
       "interest": "unlock-alert"
     },
     "live": {
-      "chipLong": "Guides live",
-      "chipShort": "Live",
+      "chipLong": "Out now",
+      "chipShort": "Out",
       "guidesLabel": "Guides",
-      "heroSub": "The GTA 6 map, collectibles, trophies and 100% checklists, verified in-game.",
+      "heroSub": "Plain answers for Grand Theft Auto VI: settings, saving, money, the map and more, sourced from Rockstar and named outlets.",
       "shellPill": "",
       "signupHeading": "Get new guides by email",
-      "signupText": "One short email when we publish new verified guides, plus a weekly roundup. No spam, unsubscribe any time.",
+      "signupText": "One short email when a new guide goes up. No spam, unsubscribe any time.",
       "signupButton": "Send me new guides",
-      "ctaHeading": "New guides, verified in-game",
-      "ctaText": "One short email when new guides go up, plus a weekly roundup. No spam.",
+      "ctaHeading": "Get new guides by email",
+      "ctaText": "One short email when a new guide goes up. No spam.",
       "ctaButton": "Send me new guides",
       "interest": "guides"
     }
