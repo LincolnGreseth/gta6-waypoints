@@ -1,24 +1,54 @@
-{#- Map tool shell. Set `pins` to a pins object from src/_data/ (shape: docs/CONTENT_PIPELINE.md → Map pin data).
-    Pins sit on a neutral placeholder grid (x/y are percentages of the plot). Never use an image of the GTA 6 map
-    from trailers, leaks or official art. Without JS a plain list of pins shows instead. map-tool.js (loaded only
-    on pages that use it) adds the plot, category filters and found/not-found state saved in localStorage. -#}
-<section class="mt" data-map-tool="{{ pins.id }}" aria-labelledby="mt-h">
-  <h2 id="mt-h" class="vh">Map</h2>
-  <div class="mt__filters js-only" role="group" aria-label="Show categories">
-    {%- for c in pins.categories %}
-    <label class="mt__f"><input type="checkbox" checked data-mt-cat="{{ c.id }}"> <i style="--c: {{ c.color }}"></i>{{ c.name }}</label>
-    {%- endfor %}
-    <label class="mt__f"><input type="checkbox" data-mt-hidefound> Hide found</label>
+{#- Map tool. Set `pins` to a pins object from src/_data/ (shape: docs/CONTENT_PIPELINE.md → Map pin data).
+    Pins sit on our own base: `base: "leonida"` draws the schematic in map-base-leonida.njk (same 9 x 13 grid as
+    Rockstar's printable map); otherwise a neutral grid. Never use an image of the GTA 6 map from Rockstar, trailers,
+    leaks or other fan sites as the base. Without JS the list of every pin shows instead. map-tool.js (loaded only on
+    pages that use it) adds the plot, search, category filters, zoom, a details card, #place-<id> links and, unless
+    `trackFound: false`, found state saved in localStorage. The list is the accessible version of every pin. -#}
+{%- set track = pins.trackFound !== false %}
+<section class="mt{% if pins.base %} mt--{{ pins.base }}{% endif %}" data-map-tool="{{ pins.id }}"{% if not track %} data-mt-nofound{% endif %} style="{% for c in pins.categories %}--c-{{ c.id }}: {{ c.color }};{% endfor %}" aria-labelledby="mt-h">
+  <h2 id="mt-h" class="vh">Interactive map</h2>
+  <div class="mt__map js-only">
+    <div class="mt__tools">
+      <button type="button" class="mt__zb" data-mt-zoom="1" aria-label="Zoom in">+</button>
+      <button type="button" class="mt__zb" data-mt-zoom="-1" aria-label="Zoom out">−</button>
+      <button type="button" class="mt__zb mt__zb--fit" data-mt-zoom="0">Fit</button>
+    </div>
+    <div class="mt__vp" data-mt-vp aria-hidden="true">
+      <div class="mt__plot" data-mt-plot>
+        {%- if pins.base == "leonida" %}{% include "partials/map-base-leonida.njk" %}{% endif %}
+      </div>
+    </div>
+    {%- if pins.base == "leonida" %}
+    <p class="mt__credit">Schematic drawn by GTA 6 Waypoints, not to scale. Each pin sits in the grid square where Rockstar's <a href="{{ pins.source.url }}" rel="noopener">official Leonida map</a> labels that place, so you can find the exact spot on Rockstar's map.</p>
+    {%- endif %}
   </div>
-  <div class="mt__plot js-only" data-mt-plot aria-hidden="true"></div>
-  <p class="mt__count" aria-live="polite" data-mt-count></p>
-  <ul class="mt__list" data-mt-list>
-    {%- for p in pins.pins %}
-    <li data-mt-pin="{{ p.id }}" data-cat="{{ p.category }}">
-      <label><input type="checkbox" data-mt-found disabled> <b>{{ p.title }}</b></label>
-      <span class="mt__meta">{{ p.note }}{% if p.verified %} · Verified {{ p.verified | readableDate }}{% endif %}{% if p.guide %} · <a href="{{ p.guide }}">Guide</a>{% endif %}</span>
-    </li>
-    {%- endfor %}
-  </ul>
+  <div class="mt__side">
+    <div class="mt__search js-only">
+      <label for="mt-q-{{ pins.id }}">Find a place</label>
+      <input id="mt-q-{{ pins.id }}" type="search" autocomplete="off" placeholder="Try Little Cuba or airport" data-mt-q>
+    </div>
+    <div class="mt__filters js-only" role="group" aria-label="Show categories">
+      {%- for c in pins.categories %}
+      <label class="mt__f"><input type="checkbox" checked data-mt-cat="{{ c.id }}"> <i style="--c: {{ c.color }}"></i>{{ c.name }}</label>
+      {%- endfor %}
+      {%- if track %}
+      <label class="mt__f"><input type="checkbox" data-mt-hidefound> Hide found</label>
+      {%- endif %}
+    </div>
+    <div class="mt__card js-only" data-mt-card hidden></div>
+    <p class="mt__count" aria-live="polite" data-mt-count></p>
+    <ul class="mt__list" data-mt-list>
+      {%- for p in pins.pins %}
+      <li id="place-{{ p.id }}" data-mt-pin="{{ p.id }}" data-cat="{{ p.category }}">
+        {%- if track %}
+        <label><input type="checkbox" data-mt-found disabled> <b>{{ p.title }}</b></label>
+        {%- else %}
+        <a class="mt__item" href="#place-{{ p.id }}" data-mt-go><i style="--c: var(--c-{{ p.category }})"></i><b>{{ p.title }}</b>{% if p.grid %} <span class="mt__ref" title="Grid square on Rockstar's official map">{{ p.grid }}</span>{% endif %}</a>
+        {%- endif %}
+        <span class="mt__meta">{% if p.county %}{{ p.county }}. {% endif %}{{ p.note }}{% if p.verified %} Verified {{ p.verified | readableDate }}.{% endif %}{% if p.status and p.status != "confirmed" %} {% badge p.status %}{% endif %}{% if p.guide %} <a href="{{ p.guide }}">More</a>{% endif %}</span>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
   <script type="application/json" data-mt-data>{{ pins | json | safe }}</script>
 </section>
