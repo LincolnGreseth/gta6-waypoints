@@ -1,16 +1,16 @@
 ---
 title: "GTA 6 Editions: Standard vs Ultimate Compared"
-description: "GTA 6 Standard ($79.99) vs Ultimate ($99.99): what each edition includes, the upgrade, physical download codes, pre-order bonus, GTA+ and region locks."
+description: "GTA 6 Standard ($79.99) vs Ultimate ($99.99): what each includes, the upgrade, boxed download codes, the $4.99 Vintage Vice City Pack and region locks."
 layout: layouts/guide.njk
 crumb: "Editions"
-kicker: "Launch · buying"
+kicker: "The game · buying"
 h1: "GTA 6 Standard vs Ultimate Edition: what's included and which to buy"
 lead: "Grand Theft Auto VI comes in two editions: Standard at $79.99 and Ultimate at $99.99. Ultimate adds 16 bonus items, it's digital only, and Standard owners can buy the upgrade later."
 status: confirmed
 claim: true
 article: true
 toc: true
-updated: 2026-11-12
+updated: 2026-12-02
 sources:
   - name: "Rockstar Games press release (Take-Two IR, Jun 24, 2026)"
     url: "https://www.take2games.com/ir/news/rockstar-games-announces-pre-orders-grand-theft-auto-vi"
@@ -18,9 +18,17 @@ sources:
     url: "https://support.rockstargames.com/articles/4QfG4FmZCf5W1gS8jy4UVT/grand-theft-auto-vi-platform-editions-and-versions"
   - name: "PlayStation Store: Grand Theft Auto VI"
     url: "https://www.playstation.com/en-us/games/grand-theft-auto-vi/"
+  - name: "Rockstar Games: Grand Theft Auto VI editions"
+    url: "https://www.rockstargames.com/VI/editions"
+  - name: "Rockstar Support: Grand Theft Auto VI pre-order bonus FAQ (updated Nov 19, 2026)"
+    url: "https://support.rockstargames.com/articles/11zWw5XQuGh1h9UDRE9nQs/grand-theft-auto-vi-pre-order-bonus-faq"
+  - name: "Rockstar Support: Redeeming the GTA+ month included with your pre-order"
+    url: "https://support.rockstargames.com/articles/3SZF8cy8dG7lHsLf38uWK1/redeeming-the-one-month-gta-membership-included-with-your-grand-theft-auto-vi-pre-order"
+  - name: "Rockstar Support: Title Update 930.087.001 notes (Nov 30, 2026)"
+    url: "https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s"
 related:
-  - text: "GTA 6 release date, pre-load and unlock times"
-    url: "/release-date-times/"
+  - text: "GTA 6 crashing or won't start: fixes"
+    url: "/guides/troubleshooting/"
   - text: "Everything confirmed about GTA 6"
     url: "/everything-confirmed/"
   - text: "GTA 6 FAQ"
@@ -34,7 +42,7 @@ related:
 | The base game | Yes | Yes |
 | 16 bonus items (vehicles, weapons, outfits, mod shops) | No | Yes |
 | Physical version | Yes (download code, no disc) | No, digital only |
-| Vintage Vice City Pack (bought before Nov 20, 2026) | Yes | Yes |
+| Vintage Vice City Pack | Free if bought before Nov 20, 2026; now a $4.99 add-on | Same |
 | Upgrade later | Ultimate Edition Upgrade, sold separately | Not needed |
 
 Every row above is {% badge "confirmed" %} by Rockstar's [press release](https://www.take2games.com/ir/news/rockstar-games-announces-pre-orders-grand-theft-auto-vi) and [Rockstar Support](https://support.rockstargames.com/articles/4QfG4FmZCf5W1gS8jy4UVT/grand-theft-auto-vi-platform-editions-and-versions).
@@ -49,36 +57,37 @@ Every row above is {% badge "confirmed" %} by Rockstar's [press release](https:/
 - {% badge "confirmed" %} Ultimate adds 16 bonus items, including vehicles, weapons, outfits and mod shops. [Rockstar Support](https://support.rockstargames.com/articles/4QfG4FmZCf5W1gS8jy4UVT/grand-theft-auto-vi-platform-editions-and-versions)
 - {% badge "confirmed" %} Rockstar names the '95 Grotti Cheetah and the Rideout Customs Mod Shop as examples. [Rockstar Support](https://support.rockstargames.com/articles/4QfG4FmZCf5W1gS8jy4UVT/grand-theft-auto-vi-platform-editions-and-versions)
 
-Rockstar hasn't published the full list of all 16 items. We'll add it once it does, or once we've seen them in-game.
+{% badge "confirmed" %} Rockstar's editions page also lists Hawk & Little Morgan revolvers, personalized weapon variants, Jason's safehouse vehicles, One-Eyed Willie's mod shop, Sara's Unisex Salon, the Stock 305 clothing store, the Electric Fang tattoo parlor, the '67 Vapid Dominator Buggy, the Shitzu Squalo boat and a Classic Car Collection. [Rockstar: editions](https://www.rockstargames.com/VI/editions)
+
+To claim Ultimate items in the game, open the Pause Menu, go to Store and select them. [Rockstar Support](https://support.rockstargames.com/articles/11zWw5XQuGh1h9UDRE9nQs/grand-theft-auto-vi-pre-order-bonus-faq) If some are missing, install the latest update: Rockstar's November 30 update fixed "some Ultimate Edition store content." [Rockstar Support](https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s)
 
 ## Upgrading from Standard to Ultimate
 
 - {% badge "confirmed" %} Standard owners can buy the Ultimate Edition Upgrade separately, at any time, on the PlayStation Store or Microsoft Store. [Rockstar Support](https://support.rockstargames.com/articles/4QfG4FmZCf5W1gS8jy4UVT/grand-theft-auto-vi-platform-editions-and-versions)
 - {% badge "confirmed" %} There's no physical Ultimate Edition. If you buy the physical Standard Edition, you can add the upgrade digitally. [Rockstar Support](https://support.rockstargames.com/articles/4QfG4FmZCf5W1gS8jy4UVT/grand-theft-auto-vi-platform-editions-and-versions)
 
-Rockstar's support page doesn't list the upgrade's price. Check your console's store before you buy.
+Rockstar's support page doesn't list the upgrade's price, and on December 2 the US PlayStation Store showed the upgrade as unavailable. Check your console's store before you buy.
 
 ## Physical copies: a download code, not a disc
 
 - {% badge "confirmed" %} Physical copies contain a download code. In Rockstar's words, "A disc will not be included in the box." [Rockstar Support](https://support.rockstargames.com/articles/4QfG4FmZCf5W1gS8jy4UVT/grand-theft-auto-vi-platform-editions-and-versions)
-- {% badge "confirmed" %} Code-in-box copies are available from retailers from November 12, 2026. [Rockstar Support](https://support.rockstargames.com/articles/4QfG4FmZCf5W1gS8jy4UVT/grand-theft-auto-vi-platform-editions-and-versions)
-- {% badge "confirmed" %} Pre-load is already live (it opened November 10), and a boxed copy's code can be activated and pre-loaded as soon as you have it. [Rockstar Newswire](https://www.rockstargames.com/newswire/article/89834o94713o21/pre-load-grand-theft-auto-vi-now)
 
 So a boxed copy still means a full download: up to 212 GB, depending on your console. [Rockstar Newswire](https://www.rockstargames.com/newswire/article/k4ak9okk485712/grand-theft-auto-vi-pre-load-begins-on-november-10)
 
-## Pre-order bonus: Vintage Vice City Pack
+## The Vintage Vice City Pack: now a $4.99 add-on
 
-- {% badge "confirmed" %} The Vintage Vice City Pack comes with pre-orders and purchases of either edition made before November 20, 2026. Xbox Wire words it as "prior to 19 November 2026 23:59:59"; neither source names a time zone, so don't leave it to the last hour. [Rockstar Support](https://support.rockstargames.com/articles/4QfG4FmZCf5W1gS8jy4UVT/grand-theft-auto-vi-platform-editions-and-versions), [Xbox Wire](https://news.xbox.com/en-us/2026/11/10/grand-theft-auto-6-comes-to-xbox-cloud-gaming-november-19/)
-- {% badge "confirmed" %} It includes a '55 Vapid Stanier Sedan and garage, outfits and hairstyles, and an exclusive weapon pattern. [Rockstar Support](https://support.rockstargames.com/articles/4QfG4FmZCf5W1gS8jy4UVT/grand-theft-auto-vi-platform-editions-and-versions)
+- {% badge "confirmed" %} The pack was free with purchases of either edition made before November 20, 2026. That offer has ended. [Rockstar Support](https://support.rockstargames.com/articles/4QfG4FmZCf5W1gS8jy4UVT/grand-theft-auto-vi-platform-editions-and-versions)
+- {% badge "confirmed" %} It's now sold separately: the US PlayStation Store lists it at $4.99. [PlayStation Store](https://www.playstation.com/en-us/games/grand-theft-auto-vi/)
+- {% badge "confirmed" %} It includes a '55 Vapid Stanier Sedan and garage, outfits and hairstyles, and a weapon pattern. [Rockstar Support](https://support.rockstargames.com/articles/4QfG4FmZCf5W1gS8jy4UVT/grand-theft-auto-vi-platform-editions-and-versions)
 
-You don't need to pre-order to get it. Buying on launch day, November 19, still counts.
+If you bought before November 20, claim it from the Pause Menu under Store. [Rockstar Support](https://support.rockstargames.com/articles/11zWw5XQuGh1h9UDRE9nQs/grand-theft-auto-vi-pre-order-bonus-faq)
 
-## A free month of GTA+ (digital pre-orders)
+## The free GTA+ month (digital pre-orders)
 
-- {% badge "confirmed" %} Digital pre-orders include one free month of GTA+, redeemable right away. It covers GTA Online perks and the GTA+ Games Library, which includes GTA V. [Rockstar press release](https://www.take2games.com/ir/news/rockstar-games-announces-pre-orders-grand-theft-auto-vi)
-- {% badge "confirmed" %} The PlayStation Store FAQ says the GTA+ month must be claimed by March 31, 2027. [PlayStation Store](https://www.playstation.com/en-us/games/grand-theft-auto-vi/)
+- {% badge "confirmed" %} Digital purchases made before November 20 came with one free month of GTA+. Newer purchases don't include it, and the $4.99 pack doesn't either. [Rockstar Support](https://support.rockstargames.com/articles/3SZF8cy8dG7lHsLf38uWK1/redeeming-the-one-month-gta-membership-included-with-your-grand-theft-auto-vi-pre-order)
+- {% badge "confirmed" %} If you got it, redeem it by March 31, 2027 on PlayStation, or within 180 days on Xbox. [Rockstar Support](https://support.rockstargames.com/articles/3SZF8cy8dG7lHsLf38uWK1/redeeming-the-one-month-gta-membership-included-with-your-grand-theft-auto-vi-pre-order)
 
-{% badge "confirmed" %} The GTA+ month is a digital pre-order bonus. Rockstar lists physical pre-orders as a game code plus the Vintage Vice City Pack, with no GTA+ month. [Rockstar Support](https://support.rockstargames.com/articles/4QfG4FmZCf5W1gS8jy4UVT/grand-theft-auto-vi-platform-editions-and-versions)
+What GTA+ does in GTA 6 is on our [GTA 6 Online page](/guides/gta-6-online/#what-gta-does-in-gta-6).
 
 ## Region locking
 
@@ -92,8 +101,8 @@ If you're on PS5, don't buy a cheap code from another country's store. It may no
 This part is our opinion, not Rockstar's.
 
 - **Most players: Standard.** It's the same game. The Ultimate extras are bonus items, and you can add them later if you want them.
-- **You want a box on the shelf: physical Standard.** Just know it's a code, not a disc, and it doesn't come with the GTA+ month.
+- **You want a box on the shelf: physical Standard.** Just know it's a code, not a disc.
 - **You know you'll want the extra cars and mod shop on day one: Ultimate.** It's digital only, so buy it from the PlayStation Store or Microsoft Store.
-- **Not sure: wait.** The Vintage Vice City Pack is yours with any purchase before November 20, so there's no penalty for buying on launch day.
+- **You missed the pre-order bonus: decide if $4.99 is worth it.** The Vintage Vice City Pack is cosmetic plus one car and garage, so it's easy to skip.
 
-For the full launch schedule, see [GTA 6 release date and times](/release-date-times/). For every other official detail, see [everything confirmed about GTA 6](/everything-confirmed/).
+For every other official detail, see [everything confirmed about GTA 6](/everything-confirmed/).
