@@ -461,6 +461,8 @@ figure.shot figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; 
 .cl__cat li small { color: var(--muted); margin-left: 6px; }
 .cl__io { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 /* Map tool: pins on our own base (neutral grid, or the Leonida schematic). Never an image of Rockstar's or another site's map. */
+/* The map page's prose column runs full width so the map and its list sit side by side; text stays at --measure. */
+.page > .prose:has(> .mt) { max-width: none; }
 .prose > .mt { max-width: 100%; }
 .mt { display: grid; gap: 20px; margin: 8px 0 40px; }
 @media (min-width: 960px) {
