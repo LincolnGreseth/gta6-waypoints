@@ -53,7 +53,7 @@ related:
 | Ambrosia | {% badge "confirmed" %} |
 | Mount Kalaga National Park | {% badge "confirmed" %} |
 
-We're keeping this to the names for now. Rockstar's own descriptions of each region are on the [Only in Leonida page](https://www.rockstargames.com/VI/only-in-leonida). We'll add what's in each region, with map pins, once we've explored them in-game from November 19.
+We're keeping this to the names for now. Rockstar's own descriptions of each region are on the [Only in Leonida page](https://www.rockstargames.com/VI/only-in-leonida). To see where each region and town is, search our [GTA 6 interactive map](/map/), which places every name from Rockstar's official map.
 
 ## Map size and the full map
 
@@ -65,7 +65,7 @@ Rockstar hasn't published an official map size. Any exact figure you see quoted 
 
 {% badge "confirmed" %} New official screenshots of Vice City and beyond are in Rockstar's [Launch Gallery](https://www.rockstargames.com/VI/launch-gallery) (November 5).
 
-We don't have an interactive map with pins. Rockstar's official map is the one to use.
+Our [GTA 6 interactive map](/map/) lets you search 84 towns, neighborhoods, landmarks and keys from Rockstar's official map, with the grid square for each.
 
 ## Who lives here
 
