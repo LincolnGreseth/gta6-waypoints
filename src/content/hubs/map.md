@@ -25,7 +25,7 @@ related:
 ---
 {% set pins = leonidaPlaces %}{% include "partials/map-tool.njk" %}
 
-Type a name in the search box, or pick a place from the list, to see where it is. The + and − buttons zoom in, and Fit shows the whole state again. Every place has its own link, so you can share one, like [Vice City](#place-vice-city).
+Type a name in the search box, or pick a place from the list, to see where it is. Drag the map to move around, and pinch, scroll or use + and − to zoom. Fit shows the whole state again. Every place has its own link, so you can share one, like [Vice City](#place-vice-city).
 
 ## Get the official map
 
@@ -52,7 +52,7 @@ Source: [Rockstar: Only in Leonida](https://www.rockstargames.com/VI/only-in-leo
 
 {% badge "confirmed" %} Every place name comes from Rockstar's official Leonida map, which we read on the GTA VI media page on December 2, 2026. Rockstar's map has a grid of columns 1 to 9 and rows A to M, and each pin shows the square where that name is printed, like G7 for Vice City.
 
-The map behind the pins is a simple drawing we made ourselves, so it isn't to scale and coastlines are rough. Pins are approximate within their square. We don't copy pins from other sites or use leaked files.
+The map behind the pins is our own illustration. We sketched the coast square by square against Rockstar's grid, then drew the terrain, highways and streets ourselves, so shapes and roads are approximate and not the exact in-game layout. Pins are approximate within their square. We don't copy pins from other sites or use leaked files.
 
 Leonida Keys is marked {% badge "unverified" %} because Rockstar's map labels each key by name but not the Keys as a whole, so we placed it at the chain of keys.
 
