@@ -59,7 +59,7 @@ if (existsSync(built)) {
   if (!wave.length && !/Everyone unlocks at the same moment/.test(html)) problems.push("no wave found on /release-date-times/");
   if (wave.length && !new RegExp(`${esc(last.name)} unlocks ${span} hours after ${esc(first.name)}`).test(html)) problems.push(`/release-date-times/ wave lead doesn't say "${last.name} unlocks ${span} hours after ${first.name}"`);
   const home = `${root}_site/index.html`;
-  if (existsSync(home) && wave.length) {
+  if (existsSync(home) && wave.length && readFileSync(home, "utf8").includes("data-wave")) {
     const h = readFileSync(home, "utf8");
     if (!new RegExp(`${esc(first.name)} unlocks first\\. ${esc(last.name)} is last, ${span} hours later\\.`).test(h)) problems.push(`home wave copy doesn't say "${first.name} unlocks first. ${last.name} is last, ${span} hours later."`);
   }

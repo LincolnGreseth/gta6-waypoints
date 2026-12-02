@@ -270,6 +270,9 @@ html, body { overflow-x: clip; }
 .latest time { font: 500 13px/1.3 var(--font-mono); color: var(--muted); }
 .latest a { color: var(--text); text-decoration: none; font-size: 16px; font-weight: 600; }
 .latest a:hover { color: var(--accent); }
+.latest--start li { grid-template-columns: 1fr auto; }
+.latest__note { font-size: 14px; color: var(--muted); text-align: right; }
+@media (max-width: 719.98px) { .latest__note { text-align: left; } }
 @media (max-width: 719.98px) {
   .latest li { grid-template-columns: 1fr; gap: 4px; }
   .latest .badge { justify-self: start; }
