@@ -1,37 +1,37 @@
 ---
-title: "GTA 6 Unlock Times: When It Releases in Your Region"
-description: "GTA 6 unlocks at midnight local time on Nov 19, 2026 on PS5 and Xbox Series X|S. Unlock times for 15 store regions and the time where you are."
+title: "GTA 6 Release Date: When It Came Out and How It Launched"
+description: "GTA 6 came out on November 19, 2026, at midnight local time on PS5 and Xbox Series X|S. Launch sales, review scores and every date that moved."
 layout: layouts/guide.njk
-crumb: "Unlock times"
-kicker: "Launch · unlock times"
-h1: "GTA 6 unlock times: when it releases in your region"
-lead: "Grand Theft Auto VI unlocks at midnight local time on Thursday, November 19, 2026, in all regions, on PS5 and Xbox Series X|S. That's Rockstar's own wording; pick your store region below to see the time where you are."
+crumb: "Release date"
+kicker: "The game · release"
+h1: "When did GTA 6 come out? November 19, 2026"
+lead: "Grand Theft Auto VI came out on Thursday, November 19, 2026, unlocking at midnight local time in every region on PS5 and Xbox Series X|S. Xbox One owners could stream it through Xbox Cloud Gaming from 1am ET the same day."
 status: confirmed
 claim: true
 article: true
 toc: true
-updated: 2026-11-18
-faqHeading: "Launch-week questions"
+updated: 2026-12-02
 faq:
-  - q: "What time does GTA 6 unlock?"
-    a: "At midnight local time on November 19, 2026, in all regions, on PS5 and Xbox Series X|S, per Rockstar Support. New Zealand goes first. Rockstar hasn't said how countries with several time zones (the US, Australia, Brazil) unlock, so those rows stay Unverified."
-    more: "/faq/#what-time-does-gta-6-unlock"
-  - q: "When does pre-load start?"
-    a: "It's already live. Pre-load opened on November 10, 2026: at local midnight on PS5 and at 00:00 GMT on Xbox. Rockstar says it needs up to 212 GB."
-    more: "/faq/#when-can-i-pre-load-gta-6"
-  - q: "Is there a disc in the box?"
-    a: "No. Physical copies hold a download code, so you still download the game."
-    more: "/faq/#does-the-physical-version-come-on-a-disc"
-  - q: "Which consoles is it on?"
-    a: "PS5 and Xbox Series X|S. There's no PS4 or Xbox One version, but Xbox One owners can stream it through Xbox Cloud Gaming from 1am ET on November 19 if they buy the game."
-    more: "/faq/#is-gta-6-on-ps4-or-xbox-one"
-  - q: "Can I play it on PC?"
-    a: "Not at launch. Rockstar hasn't announced a PC version."
-    more: "/faq/#is-gta-6-coming-to-pc"
-  - q: "Is GTA Online there at launch?"
-    a: "Rockstar hasn't announced an online mode for launch and calls GTA 6 a single-player experience."
-    more: "/faq/#does-gta-6-have-gta-online-at-launch"
+  - q: "When did GTA 6 come out?"
+    a: "On November 19, 2026, at midnight local time in each region, on PS5 and Xbox Series X|S."
+  - q: "Is GTA 6 on PS4 or Xbox One?"
+    a: "There's no PS4 or Xbox One version. Xbox One owners who buy the game can stream it through Xbox Cloud Gaming."
+  - q: "How many copies has GTA 6 sold?"
+    a: "Take-Two says 32.5 million units sold before release and $3.79 billion in day-one retail sales. It hasn't published a first-week unit figure."
+  - q: "Is GTA 6 on PC?"
+    a: "No. Rockstar hasn't announced a PC version or a date."
+    more: "/pc-release/"
 sources:
+  - name: "Take-Two press release: Grand Theft Auto VI now available (Nov 19, 2026)"
+    url: "https://www.take2games.com/ir/news/rockstar-games-announces-grand-theft-auto-vi-now-available"
+  - name: "Take-Two press release: Grand Theft Auto VI shatters entertainment box office records (Nov 20, 2026)"
+    url: "https://www.take2games.com/ir/news/grand-theft-auto-vi-shatters-entertainment-box-office-records"
+  - name: "Metacritic: Grand Theft Auto VI (checked Dec 2, 2026)"
+    url: "https://www.metacritic.com/game/grand-theft-auto-vi/"
+  - name: "OpenCritic: Grand Theft Auto VI (checked Dec 2, 2026)"
+    url: "https://opencritic.com/game/15398/grand-theft-auto-vi"
+  - name: "Rockstar Support: Grand Theft Auto VI launch updates (updated Nov 23, 2026)"
+    url: "https://support.rockstargames.com/articles/sN5pEdFYZdlvijKXd6xpJ/grand-theft-auto-vi-launch-updates-ps5-xbox-series-x-or-s"
   - name: "Rockstar Support: regional pre-load and release times (updated Nov 3, 2026)"
     url: "https://support.rockstargames.com/articles/29jV3Cv2cCgvwM1XgtMO5o/grand-theft-auto-vi-regional-pre-load-and-release-times-on-playstation-5-and-xbox-series-x-or-s"
   - name: "Rockstar Newswire: Pre-load begins on November 10 (Nov 3, 2026)"
@@ -69,44 +69,30 @@ sources:
 related:
   - text: "GTA 6 FAQ"
     url: "/faq/"
-  - text: "GTA 6 launch checklist"
-    url: "/launch-checklist/"
+  - text: "GTA 6 editions: Standard vs Ultimate"
+    url: "/editions/"
   - text: "Everything confirmed about GTA 6"
     url: "/everything-confirmed/"
 ---
-{% include "partials/unlock-live.njk" %}
+## Launch at a glance
 
-{% set cdSize = "compact" %}{% include "partials/countdown.njk" %}
+| | | Status |
+|---|---|---|
+| Release date | Thursday, November 19, 2026 | {% badge "confirmed" %} |
+| Unlock time | Midnight local time, in every region | {% badge "confirmed" %} |
+| Consoles | PS5 and Xbox Series X\|S | {% badge "confirmed" %} |
+| Xbox One | Xbox Cloud Gaming from 1am ET, Nov 19 | {% badge "confirmed" %} |
+| Pre-load | Opened November 10 | {% badge "confirmed" %} |
+| Install size | Up to 212 GB | {% badge "confirmed" %} |
 
-{% set shareUrl = "/release-date-times/" %}{% include "partials/launch-actions.njk" %}
+Rockstar's support article set the unlock for "midnight local time on November 19, 2026, in all regions", so New Zealand and Australia were playing on the evening of November 18 in the Americas. [Rockstar Support](https://support.rockstargames.com/articles/29jV3Cv2cCgvwM1XgtMO5o/grand-theft-auto-vi-regional-pre-load-and-release-times-on-playstation-5-and-xbox-series-x-or-s), [Take-Two press release](https://www.take2games.com/ir/news/rockstar-games-announces-grand-theft-auto-vi-now-available)
 
-{{ site.unlock.note }}
+## How the launch went
 
-## The midnight wave
-
-{% include "partials/unlock-wave.njk" %}
-
-## All 15 regions
-
-{% include "partials/unlock-table.njk" %}
-
-Tap a region to make it yours. Your unlock follows your PlayStation or Xbox account region, not your device. Sony describes it as "a rolling midnight launch by country", starting at 12:00 AM NZDT in New Zealand ([PlayStation Blog](https://blog.playstation.com/2026/11/10/pre-load-grand-theft-auto-vi-on-ps5-starting-today/)).
-
-{% badge "unverified" %} **The US question.** The US Xbox Store listing's page data gives a release time of 05:00 UTC on November 19, which is midnight Eastern (9:00 PM Pacific on Wednesday, November 18). That's store metadata, not an announcement, and neither Rockstar nor PlayStation has said the US unlocks all at once. If it does, US Central, Mountain and West unlock one to three hours before their own midnight. We'll change the table the moment an official source says so.
-
-## Xbox Cloud Gaming (separate from the console unlock)
-
-{% badge "confirmed" %} Streaming through Xbox Cloud Gaming starts at **1am ET on November 19** on Xbox One and Xbox Series X|S. You still have to buy the game, the cloud version uses Xbox Series S graphics settings, and from November 11 players in supported markets can buy cloud playtime without Game Pass. [Xbox Wire](https://news.xbox.com/en-us/2026/11/10/grand-theft-auto-6-comes-to-xbox-cloud-gaming-november-19/)
-
-<p class="spoiler"><strong>Spoiler warning.</strong> Because unlocks follow local midnight, players in New Zealand and Australia are playing many hours before Europe and the Americas. Mute keywords and stay off the subreddits on launch night if you want to go in fresh. Other regions unlock earlier only because of time zones; changing your console region to play sooner can break the store terms.</p>
-
-## Launch checklist
-
-{% include "partials/launch-checklist-short.njk" %}
-
-## Launch facts
-
-{% include "partials/launch-facts.njk" %}
+- {% badge "confirmed" %} Take-Two says Grand Theft Auto VI made $3.79 billion in day-one retail sales and sold 32.5 million units before release, calling it "the biggest entertainment launch in history." [Take-Two press release, Nov 20](https://www.take2games.com/ir/news/grand-theft-auto-vi-shatters-entertainment-box-office-records)
+- {% badge "confirmed" %} Reviews: 99 on Metacritic (PS5 and Xbox Series X) and 98 on OpenCritic, with 100% of critics recommending it. Metacritic's user score was 6.0 when we checked on December 2. [Metacritic](https://www.metacritic.com/game/grand-theft-auto-vi/), [OpenCritic](https://opencritic.com/game/15398/grand-theft-auto-vi)
+- {% badge "confirmed" %} Rockstar's first post-launch notes, on November 23, acknowledged crashes, stuck weather and autosave problems among other bugs. Fixes are on our [troubleshooting page](/guides/troubleshooting/). [Rockstar Support](https://support.rockstargames.com/articles/sN5pEdFYZdlvijKXd6xpJ/grand-theft-auto-vi-launch-updates-ps5-xbox-series-x-or-s)
+- {% badge "unverified" %} You may see a first-week figure of about 53 million units. That's an analyst estimate, not a Take-Two number.
 
 ## How the date moved
 
@@ -119,6 +105,7 @@ Tap a region to make it yours. Your unlock follows your PlayStation or Xbox acco
 | Jun 24, 2026 | Pre-order press release repeats November 19 | {% badge "confirmed" %} |
 | Aug 7, 2026 | Take-Two reaffirms November 19 in its Q1 results | {% badge "confirmed" %} |
 | Nov 9, 2026 | Take-Two's Q2 results: launch "ten days away", pre-orders at "unprecedented levels" | {% badge "confirmed" %} |
+| Nov 19, 2026 | Launched on PS5 and Xbox Series X\|S | {% badge "confirmed" %} |
 
 - {% badge "confirmed" %} The release moved twice: from the original fall 2025 window to May 26, 2026 (announced May 2, 2025), then to November 19, 2026. [Rockstar Newswire, May 2025](https://www.rockstargames.com/newswire/article/258aa538o412ok/grand-theft-auto-vi-is-now-coming-may-26-2026), [Rockstar Newswire, Nov 2025](https://www.rockstargames.com/newswire/article/ak3ak31a49a221/grand-theft-auto-vi-is-now-set-to-launch-november-19-2026), [Variety](https://variety.com/2025/gaming/news/gta-6-release-delayed-november-2026-1236571679/)
 - {% badge "confirmed" %} Rockstar said the extra time was to finish the game "with the level of polish you have come to expect and deserve." [Rockstar Newswire](https://www.rockstargames.com/newswire/article/ak3ak31a49a221/grand-theft-auto-vi-is-now-set-to-launch-november-19-2026)
@@ -129,12 +116,12 @@ Tap a region to make it yours. Your unlock follows your PlayStation or Xbox acco
 
 | Date | What | Status |
 |---|---|---|
-{%- for m in site.countdown.milestones %}
-| {{ m.date | readableDate }} | {{ m.label }} | {% badge m.status %} |
-{%- endfor %}
+| Nov 10, 2026 | Pre-load opened | {% badge "confirmed" %} |
+| Nov 19, 2026 | Launch, midnight local time | {% badge "confirmed" %} |
+| Nov 20, 2026 | Free pre-order bonus ended; the Vintage Vice City Pack is now a $4.99 add-on | {% badge "confirmed" %} |
+| Nov 21, 2026 | Grand Theft Auto VI: The Festival took place in Miami | {% badge "reported" %} |
+| Nov 23, 2026 | First post-launch fixes | {% badge "confirmed" %} |
+| Nov 30, 2026 | Title Update 930.087.001 | {% badge "confirmed" %} |
+| Dec 11, 2026 | Justice's original score album | {% badge "confirmed" %} |
 
-For everything else Rockstar has announced, see [everything confirmed about GTA 6](/everything-confirmed/).
-
-## Put the countdown on your site or stream
-
-{% include "partials/embed-promo.njk" %}
+Still not announced: a [PC version](/pc-release/) and [GTA 6 Online](/guides/gta-6-online/). For everything else Rockstar has said, see [everything confirmed about GTA 6](/everything-confirmed/).

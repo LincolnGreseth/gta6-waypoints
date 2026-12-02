@@ -56,7 +56,7 @@ if (existsSync(built)) {
   const html = readFileSync(built, "utf8");
   const wave = [...html.matchAll(/<li data-wave-id="([^"]+)"/g)].map((m) => m[1]);
   if (wave.length && wave.join() !== sorted.join()) problems.push(`wave order ${wave.join(" > ")} doesn't match instants ${sorted.join(" > ")}`);
-  if (!wave.length && !/Everyone unlocks at the same moment/.test(html)) problems.push("no wave found on /release-date-times/");
+  if (!wave.length && !/Everyone unlocks at the same moment|came out on Thursday, November 19, 2026/.test(html)) problems.push("no wave or post-launch release copy found on /release-date-times/");
   if (wave.length && !new RegExp(`${esc(last.name)} unlocks ${span} hours after ${esc(first.name)}`).test(html)) problems.push(`/release-date-times/ wave lead doesn't say "${last.name} unlocks ${span} hours after ${first.name}"`);
   const home = `${root}_site/index.html`;
   if (existsSync(home) && wave.length && readFileSync(home, "utf8").includes("data-wave")) {
