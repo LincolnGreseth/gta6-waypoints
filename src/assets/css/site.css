@@ -419,6 +419,7 @@ html, body { overflow-x: clip; }
   .latest li { display: block; }
   .latest time { display: block; margin-bottom: 4px; }
   .latest .badge { margin-left: 8px; }
+  .latest__note { display: block; margin-top: 2px; }
 }
 /* CTA spacing and pills side by side on phones */
 .cta { padding: 48px 0 56px; }
