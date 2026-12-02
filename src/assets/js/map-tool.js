@@ -1,4 +1,4 @@
-// Map tool: pins (x/y % of the plot) on our own base, search, category filters, zoom, a details card,
+// Map tool: pins (x/y % of the plot) on our own base, search, category filters, drag/wheel/pinch zoom, a details card,
 // #place-<id> links and optional found state in localStorage ("wp-map-<id>").
 // Loaded only on pages with [data-map-tool]. The list is the accessible version of every pin.
 (function () {
@@ -15,7 +15,7 @@
     D.pins.forEach(function (p) { byId[p.id] = p; p._q = norm([p.title, p.aliases, p.county, p.grid, (cat[p.category] || {}).name].join(" ")); });
     var vp = root.querySelector("[data-mt-vp]"), plot = root.querySelector("[data-mt-plot]"), count = root.querySelector("[data-mt-count]");
     var hideFound = root.querySelector("[data-mt-hidefound]"), q = root.querySelector("[data-mt-q]"), card = root.querySelector("[data-mt-card]");
-    var dots = {}, sel = null, zoom = 1, ZMAX = 4;
+    var dots = {}, sel = null, zoom = 1, ZMAX = 5;
 
     D.pins.forEach(function (p) {
       var b = document.createElement("button");
@@ -26,22 +26,96 @@
       plot.appendChild(b); dots[p.id] = b;
     });
 
-    function centerOn(fx, fy) {
-      vp.scrollLeft = fx * plot.offsetWidth - vp.clientWidth / 2;
-      vp.scrollTop = fy * plot.offsetHeight - vp.clientHeight / 2;
+    // Pan and zoom: the plot is sized to fit the viewport, then moved with --tx/--ty and scaled with --z.
+    var AR = root.classList.contains("mt--leonida") ? 9 / 13 : 16 / 10, w0 = 0, h0 = 0, tx = 0, ty = 0, animT = 0;
+    function vw() { return vp.clientWidth; }
+    function vh() { return vp.clientHeight; }
+    function clamp() {
+      var W = w0 * zoom, H = h0 * zoom;
+      tx = W <= vw() ? (vw() - W) / 2 : Math.min(0, Math.max(vw() - W, tx));
+      ty = H <= vh() ? (vh() - H) / 2 : Math.min(0, Math.max(vh() - H, ty));
+    }
+    function apply(anim) {
+      clamp();
+      if (anim) { vp.classList.add("is-anim"); clearTimeout(animT); animT = setTimeout(function () { vp.classList.remove("is-anim"); }, 360); }
+      else { vp.classList.remove("is-anim"); }
+      plot.style.setProperty("--z", zoom); plot.style.setProperty("--tx", tx + "px"); plot.style.setProperty("--ty", ty + "px");
+      root.classList.toggle("is-zoomed", zoom > 1.05);
+      root.classList.toggle("is-z2", zoom >= 2.3);
+      root.classList.toggle("is-z3", zoom >= 3.5);
+    }
+    function centerAt(fx, fy, z, anim) {
+      zoom = Math.max(1, Math.min(ZMAX, z));
+      tx = vw() / 2 - fx * w0 * zoom; ty = vh() / 2 - fy * h0 * zoom; apply(anim);
+    }
+    function fit() {
+      var fx = w0 ? (vw() / 2 - tx) / (w0 * zoom) : .5, fy = h0 ? (vh() / 2 - ty) / (h0 * zoom) : .5;
+      w0 = Math.min(vw(), vh() * AR); h0 = w0 / AR;
+      plot.style.width = w0 + "px"; plot.style.height = h0 + "px";
+      centerAt(fx, fy, zoom, false);
+    }
+    function zoomAt(z, sx, sy, anim) {
+      z = Math.max(1, Math.min(ZMAX, z));
+      var lx = (sx - tx) / zoom, ly = (sy - ty) / zoom;
+      zoom = z; tx = sx - z * lx; ty = sy - z * ly; apply(anim);
     }
     function setZoom(z, keep) {
-      var cx = (vp.scrollLeft + vp.clientWidth / 2) / plot.offsetWidth, cy = (vp.scrollTop + vp.clientHeight / 2) / plot.offsetHeight;
-      zoom = Math.max(1, Math.min(ZMAX, z));
-      root.style.setProperty("--z", zoom);
-      root.classList.toggle("is-zoomed", zoom > 1);
-      root.classList.toggle("is-z2", zoom >= 2.3);
-      if (keep) centerOn(keep.x / 100, keep.y / 100); else centerOn(cx, cy);
+      if (keep) centerAt(keep.x / 100, keep.y / 100, z, true); else zoomAt(z, vw() / 2, vh() / 2, true);
     }
+    fit();
+    if (window.ResizeObserver) new ResizeObserver(fit).observe(vp); else window.addEventListener("resize", fit);
+
+    // Drag with one pointer, pinch with two, wheel or double-click to zoom. A drag never counts as a tap on a pin.
+    var pts = {}, moved = false, last = null, suppress = false;
+    function pair() { var k = Object.keys(pts); return k.length === 2 ? [pts[k[0]], pts[k[1]]] : null; }
+    function rel(e) { var r = vp.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
+    vp.addEventListener("pointerdown", function (e) {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      var p = rel(e); pts[e.pointerId] = p; moved = false;
+      var two = pair();
+      last = two ? { d: Math.hypot(two[0].x - two[1].x, two[0].y - two[1].y), x: (two[0].x + two[1].x) / 2, y: (two[0].y + two[1].y) / 2 }
+        : { x: p.x, y: p.y, sx: p.x, sy: p.y };
+    });
+    vp.addEventListener("pointermove", function (e) {
+      if (!pts[e.pointerId] || !last) return;
+      pts[e.pointerId] = rel(e);
+      var two = pair();
+      if (two) {
+        var d = Math.hypot(two[0].x - two[1].x, two[0].y - two[1].y), mx = (two[0].x + two[1].x) / 2, my = (two[0].y + two[1].y) / 2;
+        if (!last.d) last = { d: d, x: mx, y: my };
+        tx += mx - last.x; ty += my - last.y; zoomAt(zoom * d / last.d, mx, my, false);
+        last = { d: d, x: mx, y: my }; moved = true;
+      } else {
+        var p = pts[e.pointerId];
+        if (!moved && Math.hypot(p.x - last.sx, p.y - last.sy) < 5) return;
+        if (!moved) { moved = true; vp.classList.add("is-drag"); try { vp.setPointerCapture(e.pointerId); } catch (err) {} }
+        tx += p.x - last.x; ty += p.y - last.y; last.x = p.x; last.y = p.y; apply(false);
+      }
+    });
+    function up(e) {
+      if (!pts[e.pointerId]) return;
+      var left = {};
+      Object.keys(pts).forEach(function (k) { if (+k !== e.pointerId) left[k] = pts[k]; });
+      pts = left;
+      if (moved) suppress = true;
+      vp.classList.remove("is-drag");
+      var k = Object.keys(pts);
+      last = k.length === 1 ? { x: pts[k[0]].x, y: pts[k[0]].y, sx: -1e9, sy: -1e9 } : null;
+      if (!k.length) setTimeout(function () { suppress = false; }, 0);
+    }
+    vp.addEventListener("pointerup", up); vp.addEventListener("pointercancel", up);
+    vp.addEventListener("click", function (e) { if (suppress) { e.stopPropagation(); e.preventDefault(); suppress = false; } }, true);
+    vp.addEventListener("wheel", function (e) {
+      e.preventDefault();
+      var r = rel(e), dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY;
+      zoomAt(zoom * Math.exp(-dy * 0.0016), r.x, r.y, false);
+    }, { passive: false });
+    vp.addEventListener("dblclick", function (e) { var r = rel(e); zoomAt(zoom * 1.8, r.x, r.y, true); });
+
     $$("[data-mt-zoom]", root).forEach(function (b) {
       b.addEventListener("click", function () {
         var d = +b.getAttribute("data-mt-zoom");
-        setZoom(d === 0 ? 1 : d > 0 ? zoom * 1.6 : zoom / 1.6, d > 0 && sel ? byId[sel] : null);
+        if (d === 0) centerAt(.5, .5, 1, true); else setZoom(d > 0 ? zoom * 1.6 : zoom / 1.6, null);
       });
     });
 

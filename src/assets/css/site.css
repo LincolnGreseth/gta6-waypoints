@@ -470,22 +470,45 @@ figure.shot figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; 
   .mt__side { position: sticky; top: 84px; max-height: calc(100vh - 100px); overflow: auto; padding-right: 4px; }
 }
 .mt__map { position: relative; min-width: 0; }
-.mt__vp { position: relative; overflow: auto; max-height: 82vh; border: 1px solid var(--line); border-radius: 12px; background: #110a19; overscroll-behavior: contain; }
-.mt__plot { position: relative; width: calc(var(--z, 1) * min(100%, 82vh * 16 / 10)); aspect-ratio: 16 / 10; margin: 0 auto; background-image: linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px); background-size: 40px 40px; }
-.mt--leonida .mt__plot { width: calc(var(--z, 1) * min(100%, 82vh * 9 / 13)); aspect-ratio: 9 / 13; background: none; }
+.mt__vp { position: relative; overflow: hidden; width: 100%; aspect-ratio: 16 / 10; max-height: 82vh; border: 1px solid var(--line); border-radius: 12px; background: #0b1520; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+.mt--leonida .mt__vp { aspect-ratio: 9 / 13; }
+.mt__vp.is-drag { cursor: grabbing; }
+@property --z { syntax: "<number>"; inherits: true; initial-value: 1; }
+@property --tx { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --ty { syntax: "<length>"; inherits: false; initial-value: 0px; }
+/* JS sizes the plot to fit the viewport and pans/zooms it with --tx/--ty/--z; pins scale back by 1/--z so blips stay the same size. */
+.mt__plot { position: absolute; left: 0; top: 0; width: 100%; height: 100%; transform-origin: 0 0; transform: translate(var(--tx), var(--ty)) scale(var(--z, 1)); background-image: linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px); background-size: 40px 40px; }
+.mt--leonida .mt__plot { background: none; }
+.mt__vp.is-anim .mt__plot { transition: --z .32s ease, --tx .32s ease, --ty .32s ease; }
 .mt__base { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .mt__base .mt__land { fill: #251a36; stroke: rgba(255,255,255,.18); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
 .mt__base .mt__water { fill: #110a19; stroke: rgba(255,255,255,.18); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
 .mt__base .mt__route { fill: none; stroke: rgba(255,255,255,.22); stroke-width: 1.5; stroke-dasharray: 4 5; vector-effect: non-scaling-stroke; }
-.mt__grid line { stroke: rgba(255,255,255,.07); stroke-width: 1; vector-effect: non-scaling-stroke; }
-.mt__county { font: 600 30px/1 var(--font-display); text-transform: uppercase; letter-spacing: .04em; fill: rgba(244,241,247,.26); }
-.mt__gl text { font: 500 22px/1 var(--font-mono); fill: var(--muted); }
-.mt__pin { position: absolute; z-index: 1; width: 30px; height: 30px; margin: -15px 0 0 -15px; padding: 0; border: 0; border-radius: 50%; background: radial-gradient(circle, var(--c) 0 5px, #0D0812 5.5px 7px, transparent 7.5px); cursor: pointer; }
-.mt__pin::after { content: attr(data-label); display: none; position: absolute; left: 50%; top: 100%; transform: translate(-50%, -6px); white-space: nowrap; font: 600 12px/1.2 var(--font-body); color: var(--text); text-shadow: 0 1px 2px #0D0812, 0 0 4px #0D0812, 0 0 2px #0D0812; pointer-events: none; }
-.mt__pin:hover::after, .mt__pin.is-sel::after, .mt__pin.is-hit::after, .is-zoomed .mt__pin--place::after, .is-z2 .mt__pin--hood::after { display: block; }
+.mt__grid line { stroke: rgba(255,255,255,.05); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.mt__st { fill: none; stroke: rgba(150,156,168,.32); stroke-width: .5; }
+.mt__rw { fill: #6e737c; }
+.mt__rd { fill: none; stroke: #8f949c; stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; opacity: .85; }
+.mt__hw { fill: none; stroke: #e9e1c8; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.mt__hw--case { stroke: #0e1014; stroke-width: 4.6; opacity: .9; }
+.mt__sh rect { fill: #1b1e24; stroke: #e9e1c8; stroke-width: 1; }
+.mt__sh--i rect { fill: #2a5bd7; stroke: #fff; }
+.mt__sh text { font: 700 10px/1 var(--font-body); fill: #fff; text-anchor: middle; }
+.mt__county { font: 600 19px/1 var(--font-display); text-transform: uppercase; letter-spacing: .22em; fill: rgba(255,255,255,.34); text-anchor: middle; paint-order: stroke; stroke: rgba(0,0,0,.55); stroke-width: 3px; }
+.mt__gl text { font: 500 16px/1 var(--font-mono); fill: rgba(255,255,255,.35); text-anchor: middle; }
+/* Blips: our own round icons, one glyph per category. */
+.mt__pin { position: absolute; z-index: 1; width: 32px; height: 32px; margin: -16px 0 0 -16px; padding: 0; border: 0; background: none; cursor: pointer; transform: scale(calc(1 / var(--z, 1))); }
+.mt__pin::before { content: ""; position: absolute; inset: 5px; border-radius: 50%; background: var(--c) var(--g, none) center / 13px 13px no-repeat; box-shadow: 0 0 0 1.5px rgba(8,10,14,.9), 0 2px 5px rgba(0,0,0,.6); transition: transform .15s ease; }
+.mt__pin--place { --g: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23fff' d='M8 1.5 1 7.6h2v6.9h3.8v-4.2h2.4v4.2H13V7.6h2z'/%3E%3C/svg%3E"); }
+.mt__pin--hood { --g: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23fff' d='M2 15V6h4V1h8v14H9.5v-3h-2v3zm6-11v1.6h1.6V4zm2.8 0v1.6h1.6V4zM8 7v1.6h1.6V7zm2.8 0v1.6h1.6V7zM3.4 8v1.4h1.4V8zm0 2.6V12h1.4v-1.4z'/%3E%3C/svg%3E"); }
+.mt__pin--landmark { --g: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23fff' d='m8 1 2.1 4.6 5 .5-3.8 3.4 1.1 5L8 12l-4.4 2.5 1.1-5L.9 6.1l5-.5z'/%3E%3C/svg%3E"); }
+.mt__pin--island { --g: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23fff' d='M7.3 6.2C5.6 4.6 3 4.7 1.6 6.4c1.6-.5 3.3-.2 4.6.8C4.4 7.6 3 9 2.8 10.9 4 9.5 5.6 8.6 7.3 8.3l-1 6.2h2L8.1 8.3c1.6.4 3 1.3 4 2.6-.1-1.8-1.3-3.3-3-3.8 1.4-.9 3.2-1.1 4.8-.6-1.3-1.7-3.8-2-5.6-.6C8 3.9 6.7 2.4 4.8 2c1.3.9 2.2 2.4 2.5 4.2z'/%3E%3C/svg%3E"); }
+.mt__pin::after { content: attr(data-label); display: none; position: absolute; left: 50%; top: 100%; transform: translate(-50%, -3px); white-space: nowrap; font: 700 11px/1.2 var(--font-body); letter-spacing: .06em; text-transform: uppercase; color: #fff; text-shadow: 0 1px 2px #000, 0 0 4px #000, 0 0 2px #000; pointer-events: none; }
+.mt__pin:hover::after, .mt__pin:focus-visible::after, .mt__pin.is-sel::after, .mt__pin.is-hit::after, .mt__pin--place::after, .is-z2 .mt__pin--hood::after, .is-z3 .mt__pin::after { display: block; }
 .mt__pin:hover, .mt__pin.is-hit { z-index: 2; }
-.mt__pin.is-sel { z-index: 3; background: radial-gradient(circle, var(--c) 0 7px, #fff 7.5px 9.5px, transparent 10px); }
-.mt__pin.is-dim { opacity: .18; }
+.mt__pin:hover::before { transform: scale(1.15); }
+.mt__pin.is-sel { z-index: 3; }
+.mt__pin.is-sel::before { transform: scale(1.3); box-shadow: 0 0 0 2px #fff, 0 0 0 4px rgba(8,10,14,.8), 0 3px 8px rgba(0,0,0,.7); }
+.mt__pin.is-dim { opacity: .2; }
 .mt__pin.is-found { opacity: .35; }
 .mt__tools { position: absolute; top: 10px; right: 10px; z-index: 4; display: flex; flex-direction: column; gap: 6px; }
 .mt__zb { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: rgba(13, 8, 18, .88); color: var(--text); font: 600 20px/1 var(--font-body); cursor: pointer; }
