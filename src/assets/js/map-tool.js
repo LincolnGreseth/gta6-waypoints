@@ -115,7 +115,9 @@
       q.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); var id = render(); if (id) select(id, false); } });
     }
     render();
-    var m = /^#place-([a-z0-9-]+)$/.exec(location.hash);
-    if (m && byId[m[1]]) requestAnimationFrame(function () { select(m[1], false); });
+    function fromHash() { var m = /^#place-([a-z0-9-]+)$/.exec(location.hash); if (m && byId[m[1]] && m[1] !== sel) select(m[1], true); }
+    var m0 = /^#place-([a-z0-9-]+)$/.exec(location.hash);
+    if (m0 && byId[m0[1]]) requestAnimationFrame(function () { select(m0[1], false); });
+    window.addEventListener("hashchange", fromHash);
   });
 })();
