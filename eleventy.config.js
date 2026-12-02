@@ -7,7 +7,7 @@ const BADGES = {
   confirmed: "Confirmed",
   reported: "Reported",
   rumor: "Rumor",
-  unverified: "Unverified — testing",
+  unverified: "Unverified",
 };
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
