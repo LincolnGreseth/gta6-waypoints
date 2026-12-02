@@ -1,20 +1,34 @@
 ---
 layout: layouts/base.njk
-title: "GTA 6 Waypoints: Map, Collectibles, Trophies & 100%"
-description: "When GTA 6 unlocks in your store region: live countdown and the midnight wave. Then the map, collectibles and 100% checklists, verified in-game."
-updated: 2026-11-18
+title: "GTA 6 Waypoints: Sourced GTA 6 Guides and Answers"
+description: "Plain, sourced answers for GTA 6: how to save, 60fps and PS5 Pro, cheats, settings, crash fixes, and the PC and Online release status."
+updated: 2026-12-02
 ---
 {%- from "partials/launch-swap.njk" import swap with context %}
 <div class="wrap home">
   <section class="hero" aria-labelledby="home-h1">
-    <p class="kicker">GTA 6 · Thursday 19 November 2026</p>
-    <h1 id="home-h1"><span class="vh">GTA 6 </span><span class="l1">Completion</span> <span class="l2">companion.</span></h1>
+    <p class="kicker">GTA 6 · Out now on PS5 and Xbox Series X|S</p>
+    <h1 id="home-h1"><span class="vh">GTA 6 guides: </span><span class="l1">Straight</span> <span class="l2">answers.</span></h1>
     <p class="hero__sub">{{ swap("heroSub") }}</p>
-    {% set cdSize = "home" %}{% include "partials/countdown.njk" %}
   </section>
 
-  <section class="home-section" aria-labelledby="wave-h">
-    {% set waveSize = "home" %}{% include "partials/unlock-wave.njk" %}
+  <section class="home-section" aria-labelledby="start-h">
+    <div class="home-section__head">
+      <h2 id="start-h">Start here</h2>
+      <a href="/guides/">All guides →</a>
+    </div>
+    <ul class="latest latest--start">
+      {%- for g in [
+        { url: "/guides/how-to-save/", text: "How to save in GTA 6", note: "15 slots, and when autosave kicks in" },
+        { url: "/guides/60fps-performance-mode/", text: "Is GTA 6 60fps?", note: "30fps on every console, PS5 Pro extras" },
+        { url: "/guides/troubleshooting/", text: "Crashing or won't start?", note: "Known bugs and Rockstar's fixes" },
+        { url: "/guides/cheats/", text: "How to unlock cheats", note: "Where the menu is and how to enter codes" },
+        { url: "/guides/gta-6-online/", text: "Is there GTA 6 Online?", note: "Not announced, no date" },
+        { url: "/pc-release/", text: "Is GTA 6 on PC?", note: "Not announced, no date" }
+      ] %}
+      <li><a href="{{ g.url }}">{{ g.text }}</a><span class="latest__note">{{ g.note }}</span></li>
+      {%- endfor %}
+    </ul>
   </section>
 
   {%- set latest = collections.newsHome | limit(3) %}
@@ -53,8 +67,7 @@ updated: 2026-11-18
       </div>
       <div>
         {% set signup = { cta: true, region: "hidden", buttonKey: "ctaButton" } %}{% include "partials/email-signup.njk" %}
-        {% set shareUrl = "/" %}{% set shareLabel = "Share the countdown" %}{% include "partials/launch-actions.njk" %}
-        <p class="follow__label">Follow along: launch-week Shorts and updates.</p>
+        <p class="follow__label">Follow along for new guides and updates.</p>
         {% set socialStyle = "pills" %}{% include "partials/social.njk" %}
       </div>
     </div>

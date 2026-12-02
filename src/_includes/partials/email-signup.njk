@@ -7,7 +7,8 @@
 {%- set fixedInterest = s.interest %}
 {%- set interest = s.interest or launch.copy.interest %}
 {%- set bKey = s.buttonKey or "signupButton" %}
-{%- set regionMode = s.region or "select" %}
+{#- After launch there is no unlock alert, so no region is asked for or stored. -#}
+{%- set regionMode = "none" if launch.launched else (s.region or "select") %}
 {%- set brevo = env.brevoAction %}
 {%- set ul = site.unlock | unlockList %}
 {%- if s.cta %}

@@ -5,6 +5,7 @@
 {%- macro swap(key, tag="span") -%}
 {%- set pre = site.launchCopy.pre[key] -%}
 {%- set live = site.launchCopy.live[key] -%}
-{%- if pre %}<{{ tag }} data-launch="pre"{% if launch.launched %} hidden{% endif %}>{{ pre | safe }}</{{ tag }}>{% endif -%}
+{#- After launch only the live copy is printed, so the old pre-launch text isn't in the page at all. -#}
+{%- if pre and not launch.launched %}<{{ tag }} data-launch="pre">{{ pre | safe }}</{{ tag }}>{% endif -%}
 {%- if live %}<{{ tag }} data-launch="live"{% if not launch.launched %} hidden{% endif %}>{{ live | safe }}</{{ tag }}>{% endif -%}
 {%- endmacro -%}

@@ -51,3 +51,28 @@
   to = "https://gta6waypoints.com/:splat"
   status = 301
   force = true
+
+# Retired after launch (Dec 2026). The source files are kept as drafts, not deleted.
+[[redirects]]
+  from = "/news/2026-11-18-gta-6-out-in-new-zealand/"
+  to = "/release-date-times/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/news/2026-11-18-gta-6-us-unlock-time/"
+  to = "/release-date-times/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/news/2026-11-18-gta-6-day-one-updates/"
+  to = "/guides/troubleshooting/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/countdown-widget/"
+  to = "/release-date-times/"
+  status = 301
+  force = true

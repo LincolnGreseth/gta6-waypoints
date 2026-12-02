@@ -1,13 +1,14 @@
 ---
-title: "GTA 6 Interactive Map: Every Location, Verified"
-description: "The GTA 6 interactive map opens on launch day: filterable pins for collectibles, vehicles, heists and points of interest, each verified in-game."
+title: "GTA 6 Map: Leonida Regions, Size and Official Map"
+description: "The GTA 6 map of Leonida: its six regions, how big it is, and where to get Rockstar's free official map to view or print."
 layout: layouts/shell.njk
 crumb: "Map"
-h1: "GTA 6 interactive map: every location, verified"
-lead: "Our interactive Grand Theft Auto VI map goes live on November 19, 2026, the day the game launches. Every pin comes from our own play, so nothing goes on the map until we've found it in-game."
-leadLive: "Our Grand Theft Auto VI map fills in as we play: every pin is something we've found and checked in-game, with the date we verified it. Tick off what you've found; it saves on your device."
-updated: 2026-11-12
+h1: "GTA 6 map: Leonida's regions and the official map"
+lead: "Grand Theft Auto VI is set in Leonida, and Rockstar has shown six of its regions, from Vice City to Mount Kalaga National Park. Rockstar's own map of Leonida is free to view and print on the official GTA VI site, and Rockstar says the landmass is nearly as big as GTA 4, GTA 5 and Red Dead Redemption 2's maps combined."
+updated: 2026-12-02
 sources:
+  - name: "Rockstar Games: Grand Theft Auto VI media (official map, wallpapers, screenshots)"
+    url: "https://www.rockstargames.com/VI/media"
   - name: "Rockstar Games: Only in Leonida"
     url: "https://www.rockstargames.com/VI/only-in-leonida"
   - name: "Rockstar Newswire: Grand Theft Auto VI Pre-Load Begins on November 10 (Nov 3, 2026)"
@@ -22,19 +23,27 @@ related:
   - text: "GTA 6 100% checklist"
     url: "/100-percent/"
 ---
-## What the map will do
+## Get the official map
 
-- Filter pins by type: collectibles, vehicles, points of interest and heists
-- Search by name, with clusters that split apart as you zoom
-- Click any pin for details, a screenshot and a link to the full guide
-- Tick off what you've found, saved on your device
+{% badge "confirmed" %} Rockstar's free map of Leonida, in a digital version and a print-ready version, is on the official GTA VI media page alongside wallpapers and screenshots. Open or download it there. We link to it rather than copying it, because the map is Rockstar's artwork. [Rockstar: GTA VI media](https://www.rockstargames.com/VI/media)
 
-## Confirmed so far
+## Leonida's six regions
 
-- {% badge "confirmed" %} Six regions shown by Rockstar: Vice City, the Leonida Keys, Grassrivers, Port Gellhorn, Ambrosia and Mount Kalaga National Park. [Rockstar: Only in Leonida](https://www.rockstargames.com/VI/only-in-leonida)
-- {% badge "confirmed" %} Rockstar adds a free printable map of Leonida to the official GTA VI site on November 19. [Rockstar Newswire](https://www.rockstargames.com/newswire/article/k4ak9okk485712/grand-theft-auto-vi-pre-load-begins-on-november-10)
-- {% badge "reported" %} Rockstar told Edge the landmass is "nearly as large as the playable maps of GTAIV, GTAV and RDR2 combined." [MP1st](https://mp1st.com/?p=317716)
+| Region | Status |
+|---|---|
+| Vice City | {% badge "confirmed" %} |
+| Leonida Keys | {% badge "confirmed" %} |
+| Grassrivers | {% badge "confirmed" %} |
+| Port Gellhorn | {% badge "confirmed" %} |
+| Ambrosia | {% badge "confirmed" %} |
+| Mount Kalaga National Park | {% badge "confirmed" %} |
 
-## How pins get on the map
+Source: [Rockstar: Only in Leonida](https://www.rockstargames.com/VI/only-in-leonida). For what each region is like, see [GTA 6 locations](/locations/).
 
-We play with capture running and log every find with its location, steps and a clip. A pin is published once it's verified, and anything we haven't retested is marked **Unverified — testing**. We don't copy pins from other sites and we don't use leaked files.
+## How big is the map?
+
+{% badge "reported" %} Rockstar told Edge the landmass is "nearly as large as the playable maps of GTAIV, GTAV and RDR2 combined." Rockstar hasn't published a size in square miles. [MP1st](https://mp1st.com/?p=317716)
+
+## What's not here yet
+
+We don't have a pin-by-pin interactive map. Every pin would need checking in the game, and we won't copy pins from other sites or use leaked files. Until then, Rockstar's official map is the best one to use.

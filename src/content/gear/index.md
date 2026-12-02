@@ -9,7 +9,7 @@ lead: "You don't need extra hardware to play Grand Theft Auto VI on PS5 or Xbox 
 status: confirmed
 claim: true
 affiliate: true
-updated: 2026-11-12
+updated: 2026-12-02
 sources:
   - name: "Rockstar Support: Grand Theft Auto VI platforms, editions and versions"
     url: "https://support.rockstargames.com/articles/4QfG4FmZCf5W1gS8jy4UVT/grand-theft-auto-vi-platform-editions-and-versions"
@@ -40,7 +40,7 @@ related:
     url: "/everything-confirmed/"
   - text: "GTA 6 Standard vs Ultimate Edition"
     url: "/editions/"
-  - text: "GTA 6 release date and pre-load times"
+  - text: "GTA 6 release date"
     url: "/release-date-times/"
 ---
 We list specs only from the manufacturer's own page, and we don't show prices because they change daily. Check the current price on the retailer's page before you buy.
@@ -104,4 +104,4 @@ Start with what your console already does. You only need a capture card for long
 
 ## Storage
 
-{% badge "confirmed" %} The pre-load needs up to 212 GB, depending on your console. [Rockstar Newswire](https://www.rockstargames.com/newswire/article/k4ak9okk485712/grand-theft-auto-vi-pre-load-begins-on-november-10) How to check your space and what to buy if you're short: [GTA 6 storage](/gear/storage/).
+{% badge "confirmed" %} The game needs up to 212 GB, depending on your console. [Rockstar Newswire](https://www.rockstargames.com/newswire/article/k4ak9okk485712/grand-theft-auto-vi-pre-load-begins-on-november-10) How to check your space and what to buy if you're short: [GTA 6 storage](/gear/storage/).
