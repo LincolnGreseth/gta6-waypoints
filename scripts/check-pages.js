@@ -119,8 +119,32 @@ for (const item of [...site.menu.flatMap((g) => g.items), ...site.footerLinks]) 
   if (!existsSync(file)) problems.push(`menu/footer link ${item.url} has no built page`);
 }
 
+// Every internal link (href="/…") resolves to a built page, a built file, or a netlify.toml redirect.
+const redirectFroms = new Set(
+  [...readFileSync(fileURLToPath(new URL("../netlify.toml", import.meta.url)), "utf8").matchAll(/^\s*from\s*=\s*"(\/[^"]*)"/gm)].map((m) => m[1].replace(/\/$/, ""))
+);
+let linksChecked = 0;
+const broken = new Map();
+for (const file of pages) {
+  const html = readFileSync(file, "utf8");
+  for (const m of html.matchAll(/href="(\/[^"#?]*)/g)) {
+    const url = decode(m[1]);
+    if (url.startsWith("//")) continue;
+    linksChecked++;
+    const clean = url.replace(/\/$/, "");
+    const asFile = join(OUT, url.replace(/^\//, ""));
+    const ok =
+      url === "/" ||
+      existsSync(join(asFile, "index.html")) ||
+      (existsSync(asFile) && statSync(asFile).isFile()) ||
+      redirectFroms.has(clean);
+    if (!ok) broken.set(url, [...(broken.get(url) || []), "/" + relative(OUT, file).replace(/index\.html$/, "")]);
+  }
+}
+for (const [url, from] of broken) problems.push(`broken internal link ${url} (on ${from.slice(0, 3).join(", ")}${from.length > 3 ? ` +${from.length - 3} more` : ""})`);
+
 if (problems.length) {
   console.error(`✗ ${problems.length} problem(s) in ${pages.length} pages:\n  ` + problems.join("\n  "));
   process.exit(1);
 }
-console.log(`✓ ${pages.length} pages pass (titles, descriptions, updated, status, disclosures, disclaimer, menu, H1, JSON-LD, FAQ, home badges ≤4, no &amp;amp;, no stale pre-load date, footer socials); ${site.menu.flatMap((g) => g.items).length} menu links resolve; ${drafts.length} drafts kept out of the build`);
+console.log(`✓ ${pages.length} pages pass (titles, descriptions, updated, status, disclosures, disclaimer, menu, H1, JSON-LD, FAQ, home badges ≤4, no &amp;amp;, no stale pre-load date, footer socials); ${site.menu.flatMap((g) => g.items).length} menu links resolve; ${drafts.length} drafts kept out of the build; ${linksChecked} internal links resolve`);
