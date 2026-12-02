@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "GTA 6 US Unlock Time: What's Official, What's Reported"
 description: "Rockstar says midnight local time. VICE reports one US unlock at 12am ET / 9pm PT, and the Xbox Store lists 05:00 UTC. Rockstar hasn't confirmed it."
 date: 2026-11-18

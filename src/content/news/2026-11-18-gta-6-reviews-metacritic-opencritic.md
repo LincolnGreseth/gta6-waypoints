@@ -2,7 +2,7 @@
 title: "GTA 6 Reviews: 99 on Metacritic and OpenCritic"
 description: "GTA 6 reviews are in: a 99 Metascore on PS5 and a 99 Top Critic Average on OpenCritic. Scores from IGN, GameSpot, Eurogamer and more. No spoilers."
 date: 2026-11-18
-updated: 2026-11-18
+updated: 2026-12-02
 permalink: /news/2026-11-18-gta-6-reviews-metacritic-opencritic/
 status: confirmed
 crumb: "Reviews"
@@ -26,8 +26,8 @@ sources:
   - name: "Polygon review"
     url: "https://www.polygon.com/gta-6-review/"
 related:
-  - text: "GTA 6 is out in New Zealand"
-    url: "/news/2026-11-18-gta-6-out-in-new-zealand/"
+  - text: "GTA 6 release date and how the launch went"
+    url: "/release-date-times/"
   - text: "Everything confirmed about GTA 6"
     url: "/everything-confirmed/"
 ---
