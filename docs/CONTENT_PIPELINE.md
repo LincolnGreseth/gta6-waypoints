@@ -96,17 +96,27 @@ SOURCES: [links]
 Item and category `id`s are permanent (they're what visitors' saved ticks point at). Add new items at the end; never reuse an id. Progress export/import is JSON `{ checklist, exported, items: [ids] }`.
 
 ## 7. Map pin data (map tool)
-`src/_data/<name>.json`, rendered with `{% set pins = <name> %}{% include "partials/map-tool.njk" %}` (example: `pinsDemo.json`, page `/tools/map-demo/`, draft):
+`src/_data/<name>.json`, rendered with `{% set pins = <name> %}{% include "partials/map-tool.njk" %}`. Live: `leonidaPlaces.json` on `/map/`. Demo: `pinsDemo.json`, page `/tools/map-demo/` (draft).
 ```json
 {
   "id": "leonida",                          // localStorage key wp-map-<id>
-  "categories": [ { "id": "collectible", "name": "Collectibles", "color": "#EE4B83" } ],
-  "pins": [ { "id": "hp-001", "category": "collectible", "title": "Hidden package 1",
-              "x": 42.5, "y": 61.0, "note": "On the roof, climb the ladder at the back.",
-              "verified": "2026-11-19", "guide": "/collectibles/hidden-packages/#hp-001" } ]
+  "base": "leonida",                        // our own schematic (map-base-leonida.njk); leave out for a neutral grid
+  "trackFound": false,                      // false = a place finder; leave out for collectibles (found checkboxes)
+  "checked": "2026-12-02",
+  "source": { "name": "Rockstar Games: official Leonida map", "url": "https://www.rockstargames.com/VI/media" },
+  "categories": [ { "id": "place", "name": "Regions and towns", "color": "#EE4B83" } ],
+  "pins": [ { "id": "vice-city", "category": "place", "title": "Vice City", "x": 68.5, "y": 52.0,
+              "grid": "G7", "county": "Vice-Dale County", "note": "Leonida's biggest city.",
+              "status": "confirmed", "aliases": "VC", "guide": "/locations/" } ]
 }
 ```
-`x`/`y` are percentages (0–100) of the plot. The plot is a neutral grid; never put pins on an image of the GTA 6 map from trailers, leaks or official art. From day one: copy each finding from `findings-log.md` (where + how verified) into a pin, with `verified` set to the date we checked it. Pins with no `verified` date shouldn't go live.
+`x`/`y` are percentages (0–100) of the plot. The base is always our own drawing; never put pins on an image of the GTA 6 map from Rockstar, trailers, leaks or other fan sites.
+
+Two kinds of pin can go live:
+- **Named places** (towns, neighborhoods, landmarks): only names printed on Rockstar's official map. `grid` is the square on Rockstar's printable map (columns 1–9, rows A–M) where the name is printed, and `status` is `confirmed`, or `unverified` if we had to judge where it goes. Recheck the official map when Rockstar updates it and bump `checked`.
+- **Things found in the game** (collectibles, stores, activities): copy each finding from `findings-log.md` (where + how verified) into a pin, with `verified` set to the date we checked it. These pins need a `verified` date to go live.
+
+Never copy pins, coordinates or descriptions from other map sites, and never use leaked files.
 
 ## 8. Publishing checklist (site)
 - [ ] Answer in the first two sentences
